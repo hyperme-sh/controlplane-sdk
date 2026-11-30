@@ -193,9 +193,8 @@ or wrapped in source-bundle containers.
 ## Release and versioning
 
 The Python package in this checkout is `controlplane-sdk` **0.2.0** (`pyproject.toml`).
-The OpenAPI document version is **1.0.0**, and `release-policy.json` declares release
-line **0.2**. The package release publisher is retired; tag-time admission does not
-publish. This library has no standalone runtime image or TEST channel. Consuming
+The OpenAPI document version is **1.0.0**, and the package is on release
+line **0.2**. The package release publisher is retired. This library has no standalone runtime image or TEST channel. Consuming
 services publish their own GHCR containers and follow moving TEST channels.
 Historical tags and releases remain unchanged. See [Releasing](docs/releasing.md).
 
