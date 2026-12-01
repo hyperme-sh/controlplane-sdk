@@ -223,3 +223,9 @@ It defines explicit transport, authority and destination-storage adapters and
 ships unit/contract vectors. It is not included in the Python wheel or generated
 REST clients. Production adapter dependencies and protocol boundaries are listed
 in the package README.
+
+## Container image selection
+
+Container builds and CI select images by version or channel tag. CI checks
+Dockerfiles, Compose files, and workflow image declarations for digest selectors.
+A resolved digest may be recorded as provenance.
