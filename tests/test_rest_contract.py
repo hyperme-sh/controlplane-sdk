@@ -119,21 +119,28 @@ def test_successful_generation_removes_only_obsolete_managed_files(
         (stage / "new.py").write_text("new")
         packaging = {
             "README.md": "Python 3.8+\n",
-            "requirements.txt": "urllib3 >= 1.25.3, < 3.0.0\n",
+            "requirements.txt": "urllib3 >= 1.25.3, < 3.0.0\npydantic >= 2\n",
             "setup.py": (
                 'PYTHON_REQUIRES = ">= 3.8"\n'
                 "    install_requires=REQUIRES,\n"
                 "urllib3 >= 1.25.3, < 3.0.0\n"
+                "pydantic >= 2\n"
             ),
             "pyproject.toml": (
                 '[tool.poetry.dependencies]\n'
                 'python = "^3.8"\n'
                 'urllib3 = ">= 1.25.3 < 3.0.0"\n'
+                'pydantic = ">= 2"\n'
                 '[tool.poetry.dev-dependencies]\n'
                 'pytest = ">= 7.2.1"\n'
+                'pytest-cov = ">= 2.8.1"\n'
+                'types-python-dateutil = ">= 2.8.19.14"\n'
                 'tox = ">= 3.9.0"\n'
             ),
-            "test-requirements.txt": "pytest >= 7.2.1\ntox >= 3.9.0\n",
+            "test-requirements.txt": (
+                "pytest >= 7.2.1\npytest-cov >= 2.8.1\n"
+                "types-python-dateutil >= 2.8.19.14\ntox >= 3.9.0\n"
+            ),
         }
         for name, contents in packaging.items():
             (stage / name).write_text(contents)
@@ -150,5 +157,8 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert (output / "new.py").read_text() == "new"
     assert "Python 3.11+" in (output / "README.md").read_text()
     assert "urllib3 >= 2.8.0" in (output / "requirements.txt").read_text()
+    assert "pydantic >= 2.14.4" in (output / "requirements.txt").read_text()
+    assert "pytest-cov >= 7.1.0" in (output / "test-requirements.txt").read_text()
+    assert "types-python-dateutil >= 2.9.0.20261122" in (output / "test-requirements.txt").read_text()
     assert "python_requires=PYTHON_REQUIRES" in (output / "setup.py").read_text()
     assert "filelock >= 4.2.1" in (output / "test-requirements.txt").read_text()
