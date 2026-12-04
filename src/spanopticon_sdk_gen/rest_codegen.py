@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from spanopticon_sdk_gen.package_metadata import (
+    install_kotlin_dependency_metadata,
     install_package_metadata,
     install_python_dependency_metadata,
 )
@@ -249,6 +250,7 @@ def generate_rest_language(
         aliases = install_usage_compatibility(stage, language_key)
         if language_key == "kotlin":
             aliases += install_kotlin_auth(stage)
+            aliases += install_kotlin_dependency_metadata(stage)
         if language_key == "swift5":
             aliases += install_swift_portability(stage)
         if language_key == "python":

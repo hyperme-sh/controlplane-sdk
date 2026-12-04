@@ -61,3 +61,24 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
             text = text.replace(original, replacement)
         path.write_text(text, encoding='utf-8')
     return list(changes)
+
+
+
+def install_kotlin_dependency_metadata(root: Path) -> list[str]:
+    """Keep the generated Gradle build aligned with the tested Kotlin dependencies."""
+    path = root / 'build.gradle'
+    text = path.read_text(encoding='utf-8')
+    replacements = (
+        ("ext.kotlin_version = '1.9.23'", "ext.kotlin_version = '2.4.21'", 1),
+        ("ext.retrofitVersion = '2.10.0'", "ext.retrofitVersion = '3.0.0'", 1),
+        ('kotlinx-coroutines-core:1.8.0', 'kotlinx-coroutines-core:1.11.0', 1),
+        ('jackson-module-kotlin:2.17.1', 'jackson-module-kotlin:2.23.0', 1),
+        ('jackson-datatype-jsr310:2.17.1', 'jackson-datatype-jsr310:2.23.0', 1),
+        ('maven { url "https://repo1.maven.org/maven2" }', 'mavenCentral()', 2),
+    )
+    for original, replacement, count in replacements:
+        if text.count(original) != count:
+            raise ValueError(f'Unexpected Kotlin generator metadata in {path.name}: {original!r}')
+        text = text.replace(original, replacement)
+    path.write_text(text, encoding='utf-8')
+    return [path.name]
