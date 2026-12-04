@@ -117,6 +117,26 @@ def test_successful_generation_removes_only_obsolete_managed_files(
         (stage / ".openapi-generator/FILES").write_text("new.py\n")
         (stage / ".openapi-generator/VERSION").write_text("7.10.0")
         (stage / "new.py").write_text("new")
+        packaging = {
+            "README.md": "Python 3.8+\n",
+            "requirements.txt": "urllib3 >= 1.25.3, < 3.0.0\n",
+            "setup.py": (
+                'PYTHON_REQUIRES = ">= 3.8"\n'
+                "    install_requires=REQUIRES,\n"
+                "urllib3 >= 1.25.3, < 3.0.0\n"
+            ),
+            "pyproject.toml": (
+                '[tool.poetry.dependencies]\n'
+                'python = "^3.8"\n'
+                'urllib3 = ">= 1.25.3 < 3.0.0"\n'
+                '[tool.poetry.dev-dependencies]\n'
+                'pytest = ">= 7.2.1"\n'
+                'tox = ">= 3.9.0"\n'
+            ),
+            "test-requirements.txt": "pytest >= 7.2.1\ntox >= 3.9.0\n",
+        }
+        for name, contents in packaging.items():
+            (stage / name).write_text(contents)
 
     monkeypatch.setattr(rest_codegen, "run_openapi_generator_docker", generate)
     rest_codegen.generate_rest_language(
@@ -128,3 +148,7 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert not (output / "obsolete.py").exists()
     assert (output / "custom.py").read_text() == "custom"
     assert (output / "new.py").read_text() == "new"
+    assert "Python 3.11+" in (output / "README.md").read_text()
+    assert "urllib3 >= 2.8.0" in (output / "requirements.txt").read_text()
+    assert "python_requires=PYTHON_REQUIRES" in (output / "setup.py").read_text()
+    assert "filelock >= 4.2.1" in (output / "test-requirements.txt").read_text()
