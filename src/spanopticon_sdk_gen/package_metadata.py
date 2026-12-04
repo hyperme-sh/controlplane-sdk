@@ -29,3 +29,35 @@ def install_package_metadata(root: Path, license_source: Path) -> list[str]:
         readme.write_text(NOTICE + text)
     (root / 'LICENSE').write_bytes(license_source.read_bytes())
     return changed + ['README.md', 'LICENSE']
+
+
+def install_python_dependency_metadata(root: Path) -> list[str]:
+    """Enforce patched dependency floors in the generated Python package."""
+    changes = {
+        'README.md': [('Python 3.8+', 'Python 3.11+')],
+        'requirements.txt': [('urllib3 >= 1.25.3, < 3.0.0', 'urllib3 >= 2.8.0, < 3.0.0')],
+        'setup.py': [
+            ('PYTHON_REQUIRES = ">= 3.8"', 'PYTHON_REQUIRES = ">= 3.11"'),
+            ('urllib3 >= 1.25.3, < 3.0.0', 'urllib3 >= 2.8.0, < 3.0.0'),
+            ('    install_requires=REQUIRES,', '    python_requires=PYTHON_REQUIRES,\n    install_requires=REQUIRES,'),
+        ],
+        'pyproject.toml': [
+            ('python = "^3.8"', 'python = "^3.11"'),
+            ('urllib3 = ">= 1.25.3 < 3.0.0"', 'urllib3 = ">= 2.8.0 < 3.0.0"'),
+            ('pytest = ">= 7.2.1"', 'pytest = ">= 9.0.3"'),
+            ('tox = ">= 3.9.0"', 'tox = ">= 3.9.0"\nfilelock = ">= 4.2.1"\nvirtualenv = ">= 21.14.9"'),
+        ],
+        'test-requirements.txt': [
+            ('pytest >= 7.2.1', 'pytest >= 9.0.3'),
+            ('tox >= 3.9.0', 'tox >= 3.9.0\nfilelock >= 4.2.1\nvirtualenv >= 21.14.9'),
+        ],
+    }
+    for filename, replacements in changes.items():
+        path = root / filename
+        text = path.read_text(encoding='utf-8')
+        for original, replacement in replacements:
+            if text.count(original) != 1:
+                raise ValueError(f'Unexpected Python generator metadata in {filename}: {original!r}')
+            text = text.replace(original, replacement)
+        path.write_text(text, encoding='utf-8')
+    return list(changes)
