@@ -5,7 +5,7 @@ let package = Package(
     name: "WalletWireContracts",
     dependencies: [
         .package(name: "OpenAPIClient", path: "../../sdk/rest/swift5"),
-        .package(url: "https://github.com/Flight-School/AnyCodable", .exact("0.6.1")),
+        .package(url: "https://github.com/Flight-School/AnyCodable", .exact("0.6.7")),
     ],
     targets: [
         .testTarget(name: "WalletWireTests", dependencies: [
