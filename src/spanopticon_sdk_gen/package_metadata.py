@@ -35,20 +35,29 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
     """Enforce patched dependency floors in the generated Python package."""
     changes = {
         'README.md': [('Python 3.8+', 'Python 3.11+')],
-        'requirements.txt': [('urllib3 >= 1.25.3, < 3.0.0', 'urllib3 >= 2.8.0, < 3.0.0')],
+        'requirements.txt': [
+            ('urllib3 >= 1.25.3, < 3.0.0', 'urllib3 >= 2.8.0, < 3.0.0'),
+            ('pydantic >= 2', 'pydantic >= 2.14.4'),
+        ],
         'setup.py': [
             ('PYTHON_REQUIRES = ">= 3.8"', 'PYTHON_REQUIRES = ">= 3.11"'),
             ('urllib3 >= 1.25.3, < 3.0.0', 'urllib3 >= 2.8.0, < 3.0.0'),
+            ('pydantic >= 2', 'pydantic >= 2.14.4'),
             ('    install_requires=REQUIRES,', '    python_requires=PYTHON_REQUIRES,\n    install_requires=REQUIRES,'),
         ],
         'pyproject.toml': [
             ('python = "^3.8"', 'python = "^3.11"'),
             ('urllib3 = ">= 1.25.3 < 3.0.0"', 'urllib3 = ">= 2.8.0 < 3.0.0"'),
+            ('pydantic = ">= 2"', 'pydantic = ">= 2.14.4"'),
             ('pytest = ">= 7.2.1"', 'pytest = ">= 9.0.3"'),
+            ('pytest-cov = ">= 2.8.1"', 'pytest-cov = ">= 7.1.0"'),
+            ('types-python-dateutil = ">= 2.8.19.14"', 'types-python-dateutil = ">= 2.9.0.20261122"'),
             ('tox = ">= 3.9.0"', 'tox = ">= 3.9.0"\nfilelock = ">= 4.2.1"\nvirtualenv = ">= 21.14.9"'),
         ],
         'test-requirements.txt': [
             ('pytest >= 7.2.1', 'pytest >= 9.0.3'),
+            ('pytest-cov >= 2.8.1', 'pytest-cov >= 7.1.0'),
+            ('types-python-dateutil >= 2.8.19.14', 'types-python-dateutil >= 2.9.0.20261122'),
             ('tox >= 3.9.0', 'tox >= 3.9.0\nfilelock >= 4.2.1\nvirtualenv >= 21.14.9'),
         ],
     }
