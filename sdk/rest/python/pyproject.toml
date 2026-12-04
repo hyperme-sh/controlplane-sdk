@@ -19,7 +19,7 @@ typing-extensions = ">= 4.7.1"
 
 [tool.poetry.dev-dependencies]
 pytest = ">= 9.0.3"
-pytest-cov = ">= 2.8.1"
+pytest-cov = ">=7.1.0"
 tox = ">= 3.9.0"
 filelock = ">= 4.2.1"
 virtualenv = ">= 21.14.9"
