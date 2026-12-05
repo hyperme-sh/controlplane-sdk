@@ -215,6 +215,17 @@ REST_PRESETS: dict[str, tuple[str, list[str]]] = {
 }
 
 
+def _fix_python_json_subtype(root: Path) -> list[str]:
+    """Keep the literal subtype hyphen from introducing a regex range."""
+    path = root / "openapi_client/api_client.py"
+    text = path.read_text(encoding="utf-8")
+    original = r"[\w!#$&.+-^_]+"
+    if text.count(original) != 1:
+        raise ValueError("Unexpected generated Python JSON subtype pattern")
+    path.write_text(text.replace(original, r"[\w!#$&.+^_-]+"), encoding="utf-8")
+    return [path.relative_to(root).as_posix()]
+
+
 def generate_rest_language(
     *,
     repo_root: Path,
@@ -255,6 +266,7 @@ def generate_rest_language(
             aliases += install_swift_portability(stage)
         if language_key == "python":
             aliases += install_python_dependency_metadata(stage)
+            aliases += _fix_python_json_subtype(stage)
             aliases += install_json_dates(stage)
             aliases += install_nullable_updates(stage, document)
         aliases += install_package_metadata(stage, repo_root / "LICENSE")
