@@ -17,5 +17,5 @@ jobs:
         with:
           version: '0.11.26'
           python-version: '3.13'
-      - run: uv sync --directory tools/grpc --frozen
+      - run: uv sync --directory tools/grpc --frozen --no-build
       - run: tools/grpc/.venv/bin/python scripts/sdk-gen/check_grpc.py --verify-owner

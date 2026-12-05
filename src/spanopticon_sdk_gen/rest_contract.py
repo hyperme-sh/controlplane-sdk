@@ -166,7 +166,7 @@ def install_usage_compatibility(root: Path, language: str):
         seen = set()
         lines = []
         for line in index.read_text().splitlines():
-            match = re.fullmatch(r"export \* from './([^']+)';", line)
+            match = re.fullmatch(r"export \* from './(\w+)';", line)
             if match:
                 module = match[1]
                 exports = re.findall(

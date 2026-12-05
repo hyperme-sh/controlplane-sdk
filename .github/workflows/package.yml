@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           if git cat-file -e HEAD^:sdk/openapi/v1/openapi.json 2>/dev/null; then
             git show HEAD^:sdk/openapi/v1/openapi.json > /tmp/sdk-baseline.json
-            uv run --frozen python scripts/sdk-gen/check_breaking.py --new sdk/openapi/v1/openapi.json --baseline-file /tmp/sdk-baseline.json
+            uv run --no-sync python scripts/sdk-gen/check_breaking.py --new sdk/openapi/v1/openapi.json --baseline-file /tmp/sdk-baseline.json
           else
             echo 'No parent SDK snapshot; initial structural baseline not available.'
           fi

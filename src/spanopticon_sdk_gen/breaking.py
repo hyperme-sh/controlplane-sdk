@@ -35,7 +35,7 @@ def load_allowed_removals(path: Path) -> dict[str, set[str]]:
 
     if not path.is_file():
         return {"paths": set(), "schemas": set()}
-    raw = json.loads(path.read_text(encoding="utf-8"))
+    raw = json.loads(path.read_text(encoding="utf-8"))  # NOSONAR: operator/CI tooling; the path is the caller's own argument
     if not isinstance(raw, dict):
         raise ValueError("allowed removals must be a JSON object")
     allowed: dict[str, set[str]] = {}

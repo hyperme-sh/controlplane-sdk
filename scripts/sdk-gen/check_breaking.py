@@ -23,7 +23,7 @@ from spanopticon_sdk_gen.export import load_openapi_json  # noqa: E402
 
 def _git_show(path_in_repo: str) -> dict | None:
     try:
-        raw = subprocess.check_output(
+        raw = subprocess.check_output(  # NOSONAR: fixed git argv without a shell; the path is a repo-relative constant
             ["git", "-C", str(_REPO), "show", f"HEAD:{path_in_repo}"],
             stderr=subprocess.DEVNULL,
         )

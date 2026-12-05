@@ -18,7 +18,10 @@ from spanopticon_sdk_gen.package_metadata import (
     install_package_metadata,
     install_python_dependency_metadata,
 )
-from spanopticon_sdk_gen.swift_portability import install_swift_portability
+from spanopticon_sdk_gen.swift_portability import (
+    install_swift_portability,
+    install_swift_public_address_notes,
+)
 from spanopticon_sdk_gen.kotlin_auth import install_kotlin_auth
 from spanopticon_sdk_gen.json_dates import install_json_dates
 from spanopticon_sdk_gen.nullable_updates import install_nullable_updates
@@ -264,6 +267,7 @@ def generate_rest_language(
             aliases += install_kotlin_dependency_metadata(stage)
         if language_key == "swift5":
             aliases += install_swift_portability(stage)
+            aliases += install_swift_public_address_notes(stage)
         if language_key == "python":
             aliases += install_python_dependency_metadata(stage)
             aliases += _fix_python_json_subtype(stage)

@@ -74,7 +74,7 @@ def write_openapi_json(path: Path, doc: dict[str, Any]) -> None:
 
 
 def load_openapi_json(path: Path) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))  # NOSONAR: operator/CI tooling; the path is the caller's own argument
 
 
 def _path_keys(doc: dict[str, Any]) -> set[str]:

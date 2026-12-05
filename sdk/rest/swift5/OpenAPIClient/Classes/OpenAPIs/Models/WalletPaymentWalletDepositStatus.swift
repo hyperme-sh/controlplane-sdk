@@ -24,7 +24,7 @@ public struct WalletPaymentWalletDepositStatus: Codable, JSONEncodable, Hashable
     public private(set) var providerStatus: String?
     public private(set) var settled: Bool
     public private(set) var status: String
-    public private(set) var tokenContractAddress: String? = "0x036cbd53842c5426634e7929541ec2318f3dcf7e"
+    public private(set) var tokenContractAddress: String? = "0x036cbd53842c5426634e7929541ec2318f3dcf7e"  // NOSONAR: public token contract address from the OpenAPI schema, not a secret
     public private(set) var tokenCurrency: String? = "usdc"
 
     public init(amountCents: Int, billingRecordId: UUID, chainId: Int? = 84532, currency: String? = "usd", depositAddress: String?, leaseId: UUID, network: String? = "base", payerMismatch: [String: AnyCodable]? = nil, providerStatus: String?, settled: Bool, status: String, tokenContractAddress: String? = "0x036cbd53842c5426634e7929541ec2318f3dcf7e", tokenCurrency: String? = "usdc") {
