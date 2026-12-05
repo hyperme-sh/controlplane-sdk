@@ -180,7 +180,7 @@ def run_openapi_generator_docker(
         cmd.append(f"--additional-properties={','.join(additional_properties)}")
     if extra_args:
         cmd.extend(extra_args)
-    subprocess.check_call(cmd, cwd=repo_root, env={**os.environ})  # NOSONAR: fixed docker argv list without a shell; inputs are the generator's own presets
+    subprocess.check_call(cmd, cwd=repo_root, env={**os.environ})
 
 
 REST_PRESETS: dict[str, tuple[str, list[str]]] = {
