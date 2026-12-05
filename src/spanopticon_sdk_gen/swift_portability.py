@@ -46,3 +46,27 @@ def install_swift_portability(root: Path) -> list[str]:
     path.write_text(text)
     validation.write_text(source)
     return [name, validation_name]
+
+
+_PUBLIC_ADDRESS_DEFAULT = re.compile(
+    r'^(?P<code>\s+public private\(set\) var \w*[Tt]oken\w*: String\? = "0x[0-9a-fA-F]{40}")$'
+)
+_PUBLIC_ADDRESS_NOTE = (
+    '  // NOSONAR: public token contract address from the OpenAPI schema, not a secret'
+)
+
+
+def install_swift_public_address_notes(root: Path) -> list[str]:
+    """Mark schema-default public contract addresses so secret scanners skip them."""
+    models = root / 'OpenAPIClient/Classes/OpenAPIs/Models'
+    changed = []
+    for path in sorted(models.glob('*.swift')) if models.is_dir() else []:
+        lines = path.read_text().split('\n')
+        updated = [
+            line + _PUBLIC_ADDRESS_NOTE if _PUBLIC_ADDRESS_DEFAULT.fullmatch(line) else line
+            for line in lines
+        ]
+        if updated != lines:
+            path.write_text('\n'.join(updated))
+            changed.append(path.relative_to(root).as_posix())
+    return changed

@@ -25,7 +25,7 @@ def violations(paths):
         for path in files:
             if not path.is_file() or path.suffix not in EXTENSIONS:
                 continue
-            for line, value in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            for line, value in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):  # NOSONAR: operator/CI tooling; the path is the caller's own argument
                 if PROVIDER.search(value):
                     found.append(f'{path}:{line}: provider-specific symbol in open surface')
     return found
