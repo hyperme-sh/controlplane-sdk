@@ -117,6 +117,9 @@ def test_successful_generation_removes_only_obsolete_managed_files(
         (stage / ".openapi-generator/FILES").write_text("new.py\n")
         (stage / ".openapi-generator/VERSION").write_text("7.10.0")
         (stage / "new.py").write_text("new")
+        (stage / "openapi_client/api_client.py").write_text(
+            r'JSON_SUBTYPE = r"[\w!#$&.+-^_]+"' + "\n"
+        )
         packaging = {
             "README.md": "Python 3.8+\n",
             "requirements.txt": "urllib3 >= 1.25.3, < 3.0.0\npydantic >= 2\n",
@@ -155,6 +158,9 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert not (output / "obsolete.py").exists()
     assert (output / "custom.py").read_text() == "custom"
     assert (output / "new.py").read_text() == "new"
+    assert (output / "openapi_client/api_client.py").read_text() == (
+        r'JSON_SUBTYPE = r"[\w!#$&.+^_-]+"' + "\n"
+    )
     assert "Python 3.11+" in (output / "README.md").read_text()
     assert "urllib3 >= 2.8.0" in (output / "requirements.txt").read_text()
     assert "pydantic >= 2.14.4" in (output / "requirements.txt").read_text()
