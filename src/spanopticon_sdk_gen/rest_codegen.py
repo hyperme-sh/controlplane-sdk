@@ -264,7 +264,7 @@ def generate_rest_language(
         aliases = install_usage_compatibility(stage, language_key)
         if language_key == "kotlin":
             aliases += install_kotlin_auth(stage)
-            aliases += install_kotlin_dependency_metadata(stage)
+            aliases += install_kotlin_dependency_metadata(stage, repo_root / "sdk/rest/kotlin")
         if language_key == "swift5":
             aliases += install_swift_portability(stage)
             aliases += install_swift_public_address_notes(stage)

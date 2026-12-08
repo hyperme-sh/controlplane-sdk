@@ -36,3 +36,17 @@ See [consumer qualification](../../docs/sdk-consumer-qualification.md) for the
 isolated pinned gRPC generator, immutable protocol-owner provenance, auth example
 contracts and the exact wheel/source distribution boundary. The gRPC check reads
 `sdk/proto`, not an absent monorepo `proto` directory.
+
+## Kotlin dependency locks
+
+When the Kotlin dependency declarations change, refresh both Gradle lock sets
+using the SDK wrapper:
+
+```bash
+bash sdk/rest/kotlin/gradlew -p sdk/rest/kotlin dependencies buildEnvironment test --write-locks
+bash sdk/rest/kotlin/gradlew -p tests/wallet-kotlin dependencies buildEnvironment test --write-locks
+```
+
+Commit the updated locks with the dependency declarations. REST regeneration
+copies the checked-in SDK locks into the generated Kotlin tree without resolving
+new versions.

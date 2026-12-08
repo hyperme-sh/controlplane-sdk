@@ -2,6 +2,7 @@
 LICENSE
 README.md
 build.gradle
+buildscript-gradle.lockfile
 docs/ACLApi.md
 docs/AIApi.md
 docs/AIAskRequestDto.md
@@ -164,6 +165,7 @@ docs/WalletPaymentWalletCheckoutResponse.md
 docs/WalletPaymentWalletDepositStatus.md
 docs/WalletPaymentWalletLeasePaymentResponse.md
 docs/WalletPaymentsApi.md
+gradle.lockfile
 gradle/wrapper/gradle-wrapper.jar
 gradle/wrapper/gradle-wrapper.properties
 gradlew
