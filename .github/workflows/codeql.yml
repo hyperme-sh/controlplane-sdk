@@ -14,7 +14,13 @@ permissions:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: ${{ matrix.runner }}
+    # Route only this same-repository PR's Swift scan to the one-job guest.
+    runs-on: >-
+      ${{ matrix.language == 'swift' &&
+          github.repository == 'hyperme-sh/controlplane-sdk' &&
+          github.event_name == 'pull_request' && github.event.pull_request.number == 86 &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          format('sdk-swift-{0}-{1}', github.run_id, github.run_attempt) || matrix.runner }}
     timeout-minutes: 55
     permissions:
       contents: read
