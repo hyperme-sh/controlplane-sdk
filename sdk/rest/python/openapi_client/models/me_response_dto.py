@@ -47,7 +47,7 @@ class MeResponseDto(BaseModel):
     keycloak_sub: Optional[StrictStr] = None
     role: Optional[RoleDto] = None
     subscription: Optional[SubscriptionPlanDto] = None
-    __properties: ClassVar[List[str]] = ["id", "first_name", "last_name", "email", "gender", "role_id", "is_active", "activated_at", "image_url", "created_at", "updated_at", "tenant_id", "sso_provider_id", "keycloak_sub", "role", "subscription"]
+    _properties: ClassVar[List[str]] = ["id", "first_name", "last_name", "email", "gender", "role_id", "is_active", "activated_at", "image_url", "created_at", "updated_at", "tenant_id", "sso_provider_id", "keycloak_sub", "role", "subscription"]
 
     model_config = ConfigDict(
         populate_by_name=True,

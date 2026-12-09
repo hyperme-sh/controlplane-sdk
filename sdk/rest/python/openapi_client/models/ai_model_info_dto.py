@@ -31,7 +31,7 @@ class AIModelInfoDto(BaseModel):
     digest: StrictStr
     size: StrictStr
     created: StrictStr
-    __properties: ClassVar[List[str]] = ["name", "digest", "size", "created"]
+    _properties: ClassVar[List[str]] = ["name", "digest", "size", "created"]
 
     model_config = ConfigDict(
         populate_by_name=True,

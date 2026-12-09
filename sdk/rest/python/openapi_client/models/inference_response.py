@@ -34,13 +34,13 @@ class InferenceResponse(BaseModel):
     output_tokens: Annotated[int, Field(strict=True, ge=0)]
     cost_usd: Annotated[str, Field(strict=True)]
     inference_id: StrictStr
-    __properties: ClassVar[List[str]] = ["text", "model", "input_tokens", "output_tokens", "cost_usd", "inference_id"]
+    _properties: ClassVar[List[str]] = ["text", "model", "input_tokens", "output_tokens", "cost_usd", "inference_id"]
 
     @field_validator('cost_usd')
     def cost_usd_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$", value):
-            raise ValueError(r"must validate the regular expression /^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$/")
+        if not re.match(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$", value):
+            raise ValueError(r"must validate the regular expression /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/")
         return value
 
     model_config = ConfigDict(

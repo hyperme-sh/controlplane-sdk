@@ -33,7 +33,7 @@ class ListingUpdateBody(BaseModel):
     description: Optional[Annotated[str, Field(strict=True, max_length=32768)]] = None
     metadata: Optional[Dict[str, Any]] = None
     is_public: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["title", "description", "metadata", "is_public"]
+    _properties: ClassVar[List[str]] = ["title", "description", "metadata", "is_public"]
 
     model_config = ConfigDict(
         populate_by_name=True,

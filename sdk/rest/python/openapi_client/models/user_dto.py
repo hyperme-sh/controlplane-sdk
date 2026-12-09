@@ -43,7 +43,7 @@ class UserDto(BaseModel):
     tenant_id: Optional[StrictStr] = None
     sso_provider_id: Optional[StrictStr] = None
     keycloak_sub: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "first_name", "last_name", "email", "gender", "role_id", "is_active", "activated_at", "image_url", "created_at", "updated_at", "tenant_id", "sso_provider_id", "keycloak_sub"]
+    _properties: ClassVar[List[str]] = ["id", "first_name", "last_name", "email", "gender", "role_id", "is_active", "activated_at", "image_url", "created_at", "updated_at", "tenant_id", "sso_provider_id", "keycloak_sub"]
 
     model_config = ConfigDict(
         populate_by_name=True,

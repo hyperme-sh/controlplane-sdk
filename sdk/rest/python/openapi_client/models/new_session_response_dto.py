@@ -28,7 +28,7 @@ class NewSessionResponseDto(BaseModel):
     NewSessionResponseDto
     """ # noqa: E501
     session_id: StrictStr
-    __properties: ClassVar[List[str]] = ["session_id"]
+    _properties: ClassVar[List[str]] = ["session_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

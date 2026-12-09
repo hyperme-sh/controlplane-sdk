@@ -36,7 +36,7 @@ class RoleDto(BaseModel):
     created_at: StrictStr
     updated_at: StrictStr
     tenant_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "name", "description", "permissions", "created_at", "updated_at", "tenant_id"]
+    _properties: ClassVar[List[str]] = ["id", "name", "description", "permissions", "created_at", "updated_at", "tenant_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

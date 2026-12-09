@@ -31,7 +31,7 @@ class TenantUsageSummaryResponse(BaseModel):
     total_cost_usd: StrictStr
     total_input_tokens: Annotated[int, Field(strict=True, ge=0)]
     total_output_tokens: Annotated[int, Field(strict=True, ge=0)]
-    __properties: ClassVar[List[str]] = ["total_cost_usd", "total_input_tokens", "total_output_tokens"]
+    _properties: ClassVar[List[str]] = ["total_cost_usd", "total_input_tokens", "total_output_tokens"]
 
     model_config = ConfigDict(
         populate_by_name=True,

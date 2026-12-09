@@ -31,7 +31,7 @@ class ContactInfo(BaseModel):
     support_email: Optional[StrictStr] = None
     phone: Optional[StrictStr] = None
     address: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["support_email", "phone", "address"]
+    _properties: ClassVar[List[str]] = ["support_email", "phone", "address"]
 
     model_config = ConfigDict(
         populate_by_name=True,

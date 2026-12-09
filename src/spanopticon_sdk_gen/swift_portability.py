@@ -49,7 +49,7 @@ def install_swift_portability(root: Path) -> list[str]:
 
 
 _PUBLIC_ADDRESS_DEFAULT = re.compile(
-    r'^(?P<code>\s+public private\(set\) var \w*[Tt]oken\w*: String\? = "0x[0-9a-fA-F]{40}")$'
+    r'^\s+public private\(set\) var (?P<name>\w+): String\? = "0x[0-9a-fA-F]{40}"$'
 )
 _PUBLIC_ADDRESS_NOTE = (
     '  // NOSONAR: public token contract address from the OpenAPI schema, not a secret'
@@ -63,7 +63,9 @@ def install_swift_public_address_notes(root: Path) -> list[str]:
     for path in sorted(models.glob('*.swift')) if models.is_dir() else []:
         lines = path.read_text().split('\n')
         updated = [
-            line + _PUBLIC_ADDRESS_NOTE if _PUBLIC_ADDRESS_DEFAULT.fullmatch(line) else line
+            line + _PUBLIC_ADDRESS_NOTE
+            if (match := _PUBLIC_ADDRESS_DEFAULT.fullmatch(line))
+            and re.search(r'[Tt]oken', match['name']) else line
             for line in lines
         ]
         if updated != lines:

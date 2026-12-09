@@ -33,7 +33,7 @@ class UserUpdateBody(BaseModel):
     first_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = None
     last_name: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]] = None
     sociacl_attributes: Optional[SociACLAttributes] = None
-    __properties: ClassVar[List[str]] = ["first_name", "last_name", "sociacl_attributes"]
+    _properties: ClassVar[List[str]] = ["first_name", "last_name", "sociacl_attributes"]
 
     model_config = ConfigDict(
         populate_by_name=True,

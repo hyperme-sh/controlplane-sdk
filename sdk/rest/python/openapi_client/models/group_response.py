@@ -33,7 +33,7 @@ class GroupResponse(BaseModel):
     name: StrictStr
     description: Optional[StrictStr]
     role_id: StrictStr
-    __properties: ClassVar[List[str]] = ["id", "tenant_id", "name", "description", "role_id"]
+    _properties: ClassVar[List[str]] = ["id", "tenant_id", "name", "description", "role_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

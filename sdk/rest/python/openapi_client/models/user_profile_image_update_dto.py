@@ -28,7 +28,7 @@ class UserProfileImageUpdateDto(BaseModel):
     UserProfileImageUpdateDto
     """ # noqa: E501
     image_url: StrictStr
-    __properties: ClassVar[List[str]] = ["image_url"]
+    _properties: ClassVar[List[str]] = ["image_url"]
 
     model_config = ConfigDict(
         populate_by_name=True,

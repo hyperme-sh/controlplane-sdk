@@ -29,7 +29,7 @@ class TimeSeriesDto(BaseModel):
     """ # noqa: E501
     time_or_date: StrictStr
     count: StrictInt
-    __properties: ClassVar[List[str]] = ["time_or_date", "count"]
+    _properties: ClassVar[List[str]] = ["time_or_date", "count"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -38,7 +38,7 @@ class UserResponse(BaseModel):
     is_active: StrictBool
     deleted_at: Optional[datetime] = None
     sociacl_attributes: Optional[Dict[str, Any]] = None
-    __properties: ClassVar[List[str]] = ["id", "tenant_id", "email", "first_name", "last_name", "gender", "is_active", "deleted_at", "sociacl_attributes"]
+    _properties: ClassVar[List[str]] = ["id", "tenant_id", "email", "first_name", "last_name", "gender", "is_active", "deleted_at", "sociacl_attributes"]
 
     model_config = ConfigDict(
         populate_by_name=True,

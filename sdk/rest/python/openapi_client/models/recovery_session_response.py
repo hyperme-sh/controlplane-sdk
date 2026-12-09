@@ -30,7 +30,7 @@ class RecoverySessionResponse(BaseModel):
     session_id: StrictStr
     state: StrictStr
     expires_at: StrictStr
-    __properties: ClassVar[List[str]] = ["session_id", "state", "expires_at"]
+    _properties: ClassVar[List[str]] = ["session_id", "state", "expires_at"]
 
     @field_validator('state')
     def state_validate_enum(cls, value):

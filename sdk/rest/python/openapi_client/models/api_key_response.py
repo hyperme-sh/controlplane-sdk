@@ -35,7 +35,7 @@ class ApiKeyResponse(BaseModel):
     scopes: List[StrictStr]
     created_at: StrictStr
     revoked_at: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "tenant_id", "key_prefix", "name", "scopes", "created_at", "revoked_at"]
+    _properties: ClassVar[List[str]] = ["id", "tenant_id", "key_prefix", "name", "scopes", "created_at", "revoked_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,

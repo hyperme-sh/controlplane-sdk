@@ -31,7 +31,7 @@ class ThemeConfig(BaseModel):
     radius: Optional[StrictStr] = Field(default='0.625rem', description="--radius")
     light: Optional[ThemeColors] = None
     dark: Optional[ThemeColors] = None
-    __properties: ClassVar[List[str]] = ["radius", "light", "dark"]
+    _properties: ClassVar[List[str]] = ["radius", "light", "dark"]
 
     model_config = ConfigDict(
         populate_by_name=True,

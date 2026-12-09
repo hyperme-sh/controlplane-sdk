@@ -36,7 +36,7 @@ class AISessionByUserIdDto(BaseModel):
     tenant_id: Optional[StrictStr] = None
     user_id: StrictStr
     sessions: List[AIHistoriesDto]
-    __properties: ClassVar[List[str]] = ["id", "session_id", "created_at", "history_id", "tenant_id", "user_id", "sessions"]
+    _properties: ClassVar[List[str]] = ["id", "session_id", "created_at", "history_id", "tenant_id", "user_id", "sessions"]
 
     model_config = ConfigDict(
         populate_by_name=True,

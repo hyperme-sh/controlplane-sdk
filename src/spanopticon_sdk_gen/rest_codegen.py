@@ -218,6 +218,31 @@ REST_PRESETS: dict[str, tuple[str, list[str]]] = {
 }
 
 
+def _normalize_python_model_metadata(root: Path) -> list[str]:
+    changed = []
+    for path in sorted((root / "openapi_client/models").glob("*.py")):
+        text = path.read_text(encoding="utf-8")
+        if "__properties: ClassVar[" in text:
+            text = text.replace("__properties: ClassVar[", "_properties: ClassVar[")
+            text = text.replace("cls.__properties", "cls._properties")
+            path.write_text(text, encoding="utf-8")
+            changed.append(path.relative_to(root).as_posix())
+    return changed
+
+
+def _normalize_python_decimal_pattern(root: Path) -> list[str]:
+    path = root / "openapi_client/models/inference_response.py"
+    if not path.exists():
+        return []
+    original = r"^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$"
+    decimal = r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$"
+    text = path.read_text(encoding="utf-8")
+    if original not in text:
+        return []
+    path.write_text(text.replace(original, decimal), encoding="utf-8")
+    return [path.relative_to(root).as_posix()]
+
+
 def _fix_python_json_subtype(root: Path) -> list[str]:
     """Keep the literal subtype hyphen from introducing a regex range."""
     path = root / "openapi_client/api_client.py"
@@ -270,6 +295,8 @@ def generate_rest_language(
             aliases += install_swift_public_address_notes(stage)
         if language_key == "python":
             aliases += install_python_dependency_metadata(stage)
+            aliases += _normalize_python_model_metadata(stage)
+            aliases += _normalize_python_decimal_pattern(stage)
             aliases += _fix_python_json_subtype(stage)
             aliases += install_json_dates(stage)
             aliases += install_nullable_updates(stage, document)

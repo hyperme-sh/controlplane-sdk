@@ -30,7 +30,7 @@ class DownloadAuditRequestDto(BaseModel):
     """ # noqa: E501
     action: Optional[StrictStr] = None
     total_records: StrictInt
-    __properties: ClassVar[List[str]] = ["action", "total_records"]
+    _properties: ClassVar[List[str]] = ["action", "total_records"]
 
     @field_validator('action')
     def action_validate_enum(cls, value):

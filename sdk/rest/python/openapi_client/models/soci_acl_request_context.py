@@ -39,7 +39,7 @@ class SociACLRequestContext(BaseModel):
     cross_network_handle: Optional[Annotated[str, Field(strict=True, max_length=256)]] = None
     distance_km: Optional[Union[Annotated[float, Field(strict=True, ge=0.0)], Annotated[int, Field(strict=True, ge=0)]]] = None
     distance_source: Optional[SociACLDistanceSource] = None
-    __properties: ClassVar[List[str]] = ["sub", "political_view", "verification_level", "vouch_count", "vouch_source", "cross_network_handle", "distance_km", "distance_source"]
+    _properties: ClassVar[List[str]] = ["sub", "political_view", "verification_level", "vouch_count", "vouch_source", "cross_network_handle", "distance_km", "distance_source"]
 
     model_config = ConfigDict(
         populate_by_name=True,

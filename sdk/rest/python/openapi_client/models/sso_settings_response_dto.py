@@ -28,7 +28,7 @@ class SSOSettingsResponseDto(BaseModel):
     SSOSettingsResponseDto
     """ # noqa: E501
     message: StrictStr
-    __properties: ClassVar[List[str]] = ["message"]
+    _properties: ClassVar[List[str]] = ["message"]
 
     model_config = ConfigDict(
         populate_by_name=True,

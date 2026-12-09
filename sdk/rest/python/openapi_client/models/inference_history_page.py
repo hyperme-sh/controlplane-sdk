@@ -33,7 +33,7 @@ class InferenceHistoryPage(BaseModel):
     total: Annotated[int, Field(strict=True, ge=0)]
     limit: Annotated[int, Field(strict=True, ge=1)]
     offset: Annotated[int, Field(strict=True, ge=0)]
-    __properties: ClassVar[List[str]] = ["items", "total", "limit", "offset"]
+    _properties: ClassVar[List[str]] = ["items", "total", "limit", "offset"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -35,7 +35,7 @@ class ReadSSOSettingsDto(BaseModel):
     scopes: Optional[List[StrictStr]] = None
     redirect_uris: Optional[List[StrictStr]] = None
     id: StrictStr
-    __properties: ClassVar[List[str]] = ["enabled", "provider", "client_id", "client_secret", "scopes", "redirect_uris", "id"]
+    _properties: ClassVar[List[str]] = ["enabled", "provider", "client_id", "client_secret", "scopes", "redirect_uris", "id"]
 
     @field_validator('provider')
     def provider_validate_enum(cls, value):

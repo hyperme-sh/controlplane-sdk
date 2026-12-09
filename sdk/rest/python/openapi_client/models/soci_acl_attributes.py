@@ -35,7 +35,7 @@ class SociACLAttributes(BaseModel):
     sexual_orientation: Optional[SexualOrientationCategory] = None
     verification_level: Optional[Annotated[int, Field(le=4, strict=True, ge=0)]] = Field(default=None, description="0=none .. 4=strong identity assurance")
     notes: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(default=None, description="Internal policy notes; avoid PII.")
-    __properties: ClassVar[List[str]] = ["political_view", "sexual_orientation", "verification_level", "notes"]
+    _properties: ClassVar[List[str]] = ["political_view", "sexual_orientation", "verification_level", "notes"]
 
     model_config = ConfigDict(
         populate_by_name=True,

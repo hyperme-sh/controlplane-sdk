@@ -34,7 +34,7 @@ class TenantListDto(BaseModel):
     total: StrictInt
     has_previous: StrictBool
     has_next: StrictBool
-    __properties: ClassVar[List[str]] = ["tenants", "skip", "limit", "total", "has_previous", "has_next"]
+    _properties: ClassVar[List[str]] = ["tenants", "skip", "limit", "total", "has_previous", "has_next"]
 
     model_config = ConfigDict(
         populate_by_name=True,

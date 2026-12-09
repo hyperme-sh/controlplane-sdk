@@ -28,7 +28,7 @@ class UserRoleUpdateRequestDto(BaseModel):
     UserRoleUpdateRequestDto
     """ # noqa: E501
     role_id: StrictStr
-    __properties: ClassVar[List[str]] = ["role_id"]
+    _properties: ClassVar[List[str]] = ["role_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

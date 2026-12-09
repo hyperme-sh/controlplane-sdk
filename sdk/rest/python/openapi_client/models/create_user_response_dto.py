@@ -28,7 +28,7 @@ class CreateUserResponseDto(BaseModel):
     CreateUserResponseDto
     """ # noqa: E501
     id: StrictStr
-    __properties: ClassVar[List[str]] = ["id"]
+    _properties: ClassVar[List[str]] = ["id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

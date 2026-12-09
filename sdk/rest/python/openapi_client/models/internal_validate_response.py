@@ -32,7 +32,7 @@ class InternalValidateResponse(BaseModel):
     key_id: Optional[StrictStr] = None
     tenant_id: Optional[StrictStr] = None
     scopes: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["valid", "key_id", "tenant_id", "scopes"]
+    _properties: ClassVar[List[str]] = ["valid", "key_id", "tenant_id", "scopes"]
 
     model_config = ConfigDict(
         populate_by_name=True,

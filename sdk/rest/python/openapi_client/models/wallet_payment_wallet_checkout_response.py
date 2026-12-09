@@ -29,7 +29,7 @@ class WalletPaymentWalletCheckoutResponse(BaseModel):
     """ # noqa: E501
     billing_record_id: StrictStr
     checkout_url: StrictStr
-    __properties: ClassVar[List[str]] = ["billing_record_id", "checkout_url"]
+    _properties: ClassVar[List[str]] = ["billing_record_id", "checkout_url"]
 
     model_config = ConfigDict(
         populate_by_name=True,

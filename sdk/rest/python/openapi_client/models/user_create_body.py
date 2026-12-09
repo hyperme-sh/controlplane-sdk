@@ -33,7 +33,7 @@ class UserCreateBody(BaseModel):
     last_name: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
     gender: Optional[Annotated[str, Field(strict=True, max_length=64)]] = 'unspecified'
     is_active: Optional[StrictBool] = True
-    __properties: ClassVar[List[str]] = ["email", "first_name", "last_name", "gender", "is_active"]
+    _properties: ClassVar[List[str]] = ["email", "first_name", "last_name", "gender", "is_active"]
 
     model_config = ConfigDict(
         populate_by_name=True,

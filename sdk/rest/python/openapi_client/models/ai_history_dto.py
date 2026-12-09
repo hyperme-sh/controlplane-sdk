@@ -33,7 +33,7 @@ class AIHistoryDto(BaseModel):
     response: StrictStr
     timestamp: StrictStr
     tenant_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["uid", "query", "response", "timestamp", "tenant_id"]
+    _properties: ClassVar[List[str]] = ["uid", "query", "response", "timestamp", "tenant_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

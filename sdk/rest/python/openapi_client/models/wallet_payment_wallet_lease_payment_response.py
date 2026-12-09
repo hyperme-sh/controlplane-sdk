@@ -30,7 +30,7 @@ class WalletPaymentWalletLeasePaymentResponse(BaseModel):
     amount_cents: StrictInt
     billing_record_id: StrictStr
     status: StrictStr
-    __properties: ClassVar[List[str]] = ["amount_cents", "billing_record_id", "status"]
+    _properties: ClassVar[List[str]] = ["amount_cents", "billing_record_id", "status"]
 
     model_config = ConfigDict(
         populate_by_name=True,

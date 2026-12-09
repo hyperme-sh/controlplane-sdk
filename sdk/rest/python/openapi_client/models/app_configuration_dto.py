@@ -40,7 +40,7 @@ class AppConfigurationDto(BaseModel):
     environment: StrictStr
     enabled_sso_providers: Optional[List[StrictStr]] = None
     branding: Optional[BrandingDto] = None
-    __properties: ClassVar[List[str]] = ["is_multi_tenant_enabled", "multi_tenancy_strategy", "host_main_domain", "is_user_logged_in", "user_preferences", "current_tenant", "environment", "enabled_sso_providers", "branding"]
+    _properties: ClassVar[List[str]] = ["is_multi_tenant_enabled", "multi_tenancy_strategy", "host_main_domain", "is_user_logged_in", "user_preferences", "current_tenant", "environment", "enabled_sso_providers", "branding"]
 
     model_config = ConfigDict(
         populate_by_name=True,

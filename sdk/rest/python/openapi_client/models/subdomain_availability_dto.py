@@ -28,7 +28,7 @@ class SubdomainAvailabilityDto(BaseModel):
     SubdomainAvailabilityDto
     """ # noqa: E501
     is_available: StrictBool
-    __properties: ClassVar[List[str]] = ["is_available"]
+    _properties: ClassVar[List[str]] = ["is_available"]
 
     model_config = ConfigDict(
         populate_by_name=True,

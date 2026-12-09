@@ -35,7 +35,7 @@ class WalletAuthSiweNonceResponse(BaseModel):
     statement: StrictStr
     uri: StrictStr
     version: StrictStr
-    __properties: ClassVar[List[str]] = ["chain_id", "domain", "issued_at", "message", "nonce", "statement", "uri", "version"]
+    _properties: ClassVar[List[str]] = ["chain_id", "domain", "issued_at", "message", "nonce", "statement", "uri", "version"]
 
     model_config = ConfigDict(
         populate_by_name=True,

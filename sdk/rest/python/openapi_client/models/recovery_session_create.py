@@ -31,7 +31,7 @@ class RecoverySessionCreate(BaseModel):
     """ # noqa: E501
     idempotency_key: Annotated[str, Field(min_length=8, strict=True, max_length=128)]
     metadata: Optional[Dict[str, Any]] = None
-    __properties: ClassVar[List[str]] = ["idempotency_key", "metadata"]
+    _properties: ClassVar[List[str]] = ["idempotency_key", "metadata"]
 
     model_config = ConfigDict(
         populate_by_name=True,
