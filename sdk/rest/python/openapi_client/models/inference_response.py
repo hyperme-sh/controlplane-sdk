@@ -34,7 +34,6 @@ class InferenceResponse(BaseModel):
     output_tokens: Annotated[int, Field(strict=True, ge=0)]
     cost_usd: Annotated[str, Field(strict=True)]
     inference_id: StrictStr
-    _properties: ClassVar[List[str]] = ["text", "model", "input_tokens", "output_tokens", "cost_usd", "inference_id"]
 
     @field_validator('cost_usd')
     def cost_usd_validate_regular_expression(cls, value):

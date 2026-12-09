@@ -28,7 +28,6 @@ class CreateRoleResponseDto(BaseModel):
     CreateRoleResponseDto
     """ # noqa: E501
     id: StrictStr
-    _properties: ClassVar[List[str]] = ["id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

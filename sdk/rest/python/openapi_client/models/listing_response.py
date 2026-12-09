@@ -38,7 +38,6 @@ class ListingResponse(BaseModel):
     price_amount: Optional[StrictInt]
     metadata: Dict[str, Any]
     is_public: StrictBool
-    _properties: ClassVar[List[str]] = ["id", "tenant_id", "seller_id", "title", "description", "listing_type", "price_type", "price_amount", "metadata", "is_public"]
 
     model_config = ConfigDict(
         populate_by_name=True,

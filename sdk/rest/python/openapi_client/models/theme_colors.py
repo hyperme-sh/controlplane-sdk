@@ -59,7 +59,6 @@ class ThemeColors(BaseModel):
     sidebar_accent_foreground: Optional[StrictStr] = Field(default='oklch(0.205 0 0)', description="--sidebar-accent-foreground")
     sidebar_border: Optional[StrictStr] = Field(default='oklch(0.922 0 0)', description="--sidebar-border")
     sidebar_ring: Optional[StrictStr] = Field(default='oklch(0.708 0 0)', description="--sidebar-ring")
-    _properties: ClassVar[List[str]] = ["background", "foreground", "card", "card_foreground", "popover", "popover_foreground", "primary", "primary_foreground", "secondary", "secondary_foreground", "muted", "muted_foreground", "accent", "accent_foreground", "destructive", "destructive_foreground", "border", "input", "ring", "chart_1", "chart_2", "chart_3", "chart_4", "chart_5", "sidebar", "sidebar_foreground", "sidebar_primary", "sidebar_primary_foreground", "sidebar_accent", "sidebar_accent_foreground", "sidebar_border", "sidebar_ring"]
 
     model_config = ConfigDict(
         populate_by_name=True,

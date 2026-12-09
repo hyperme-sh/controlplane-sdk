@@ -32,7 +32,6 @@ class WalletPaymentUsdcLeasePaymentCreate(BaseModel):
     amount_cents: Annotated[int, Field(le=1000000, strict=True, ge=50)] = Field(description="Total USD cents: $0.50–$10,000.00 inclusive")
     listing_id: Optional[StrictStr] = Field(default=None, description="Marketplace listing this payment buys. The server writes it to billing extra_metadata.listing_id, which marketplace purchase checks. A listing_id key in metadata is ignored.")
     metadata: Optional[Dict[str, StrictStr]] = Field(default=None, description="Optional string map copied onto billing extra_metadata. Platform keys tenant_id and payment_rail win. lease_id and listing_id from a browser client are ignored. Do not send secrets.")
-    _properties: ClassVar[List[str]] = ["amount_cents", "listing_id", "metadata"]
 
     model_config = ConfigDict(
         populate_by_name=True,

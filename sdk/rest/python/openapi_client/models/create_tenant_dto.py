@@ -36,7 +36,6 @@ class CreateTenantDto(BaseModel):
     first_name: StrictStr
     last_name: StrictStr
     gender: Gender
-    _properties: ClassVar[List[str]] = ["name", "subdomain", "admin_email", "admin_password", "first_name", "last_name", "gender"]
 
     model_config = ConfigDict(
         populate_by_name=True,

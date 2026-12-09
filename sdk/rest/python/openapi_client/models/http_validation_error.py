@@ -29,7 +29,6 @@ class HTTPValidationError(BaseModel):
     HTTPValidationError
     """ # noqa: E501
     detail: Optional[List[ValidationError]] = None
-    _properties: ClassVar[List[str]] = ["detail"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -32,7 +32,6 @@ class DashboardMetricsDto(BaseModel):
     joined_users: StrictInt
     total_users: StrictInt
     timeseries: List[TimeSeriesDto]
-    _properties: ClassVar[List[str]] = ["filter", "joined_users", "total_users", "timeseries"]
 
     @field_validator('filter')
     def filter_validate_enum(cls, value):

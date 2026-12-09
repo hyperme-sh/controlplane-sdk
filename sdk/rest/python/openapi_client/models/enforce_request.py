@@ -34,7 +34,6 @@ class EnforceRequest(BaseModel):
     obj: Annotated[str, Field(min_length=1, strict=True, max_length=512)]
     act: Annotated[str, Field(min_length=1, strict=True, max_length=128)]
     extra: Optional[Annotated[str, Field(strict=True, max_length=128)]] = Field(default=None, description="4th request field for ABAC model (e.g. political_view category)")
-    _properties: ClassVar[List[str]] = ["model", "sub", "obj", "act", "extra"]
 
     @field_validator('model')
     def model_validate_enum(cls, value):

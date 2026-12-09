@@ -28,7 +28,6 @@ class BodyUploadLogoApiV1BrandingsLogoPut(BaseModel):
     BodyUploadLogoApiV1BrandingsLogoPut
     """ # noqa: E501
     file: StrictStr
-    _properties: ClassVar[List[str]] = ["file"]
 
     model_config = ConfigDict(
         populate_by_name=True,

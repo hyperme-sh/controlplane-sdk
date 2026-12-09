@@ -29,7 +29,6 @@ class SSOSettingsListDto(BaseModel):
     SSOSettingsListDto
     """ # noqa: E501
     items: List[ReadSSOSettingsDto]
-    _properties: ClassVar[List[str]] = ["items"]
 
     model_config = ConfigDict(
         populate_by_name=True,

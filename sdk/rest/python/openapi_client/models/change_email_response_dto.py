@@ -28,7 +28,6 @@ class ChangeEmailResponseDto(BaseModel):
     ChangeEmailResponseDto
     """ # noqa: E501
     message: StrictStr
-    _properties: ClassVar[List[str]] = ["message"]
 
     model_config = ConfigDict(
         populate_by_name=True,

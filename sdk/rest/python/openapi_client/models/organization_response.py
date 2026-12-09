@@ -30,7 +30,6 @@ class OrganizationResponse(BaseModel):
     id: StrictStr
     tenant_id: StrictStr
     legal_name: StrictStr
-    _properties: ClassVar[List[str]] = ["id", "tenant_id", "legal_name"]
 
     model_config = ConfigDict(
         populate_by_name=True,

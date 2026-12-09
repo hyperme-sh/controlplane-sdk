@@ -34,7 +34,6 @@ class SociACLEvaluateRequest(BaseModel):
     token: Annotated[str, Field(min_length=8, strict=True, max_length=512)]
     context: SociACLRequestContext
     owner_attributes: Optional[SociACLAttributes] = Field(default=None, description="MVP/tests: owner SociACL dimensions; production should load from user-service.")
-    _properties: ClassVar[List[str]] = ["token", "context", "owner_attributes"]
 
     model_config = ConfigDict(
         populate_by_name=True,

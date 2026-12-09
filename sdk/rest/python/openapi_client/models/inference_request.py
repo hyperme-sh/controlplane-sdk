@@ -34,7 +34,6 @@ class InferenceRequest(BaseModel):
     max_tokens: Optional[Annotated[int, Field(le=128000, strict=True, ge=1)]] = None
     billing_mode: Optional[StrictStr] = 'none'
     budget_id: Optional[StrictStr] = Field(default=None, description="Crypto agent budget (payment-service); required when billing_mode is crypto.")
-    _properties: ClassVar[List[str]] = ["prompt", "model", "max_tokens", "billing_mode", "budget_id"]
 
     @field_validator('billing_mode')
     def billing_mode_validate_enum(cls, value):

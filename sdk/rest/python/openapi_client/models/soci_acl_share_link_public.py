@@ -36,7 +36,6 @@ class SociACLShareLinkPublic(BaseModel):
     resource_kind: SociACLResourceKind
     expires_at: Optional[StrictStr] = None
     uses_remaining: Optional[StrictInt] = None
-    _properties: ClassVar[List[str]] = ["share_id", "mode", "active", "resource_kind", "expires_at", "uses_remaining"]
 
     model_config = ConfigDict(
         populate_by_name=True,

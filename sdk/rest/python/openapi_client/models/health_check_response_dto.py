@@ -28,7 +28,6 @@ class HealthCheckResponseDto(BaseModel):
     HealthCheckResponseDto
     """ # noqa: E501
     status: StrictStr
-    _properties: ClassVar[List[str]] = ["status"]
 
     model_config = ConfigDict(
         populate_by_name=True,

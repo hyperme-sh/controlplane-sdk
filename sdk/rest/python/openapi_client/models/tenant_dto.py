@@ -39,7 +39,6 @@ class TenantDto(BaseModel):
     subscription_id: Optional[StrictStr] = None
     created_at: Optional[StrictStr] = None
     updated_at: Optional[StrictStr] = None
-    _properties: ClassVar[List[str]] = ["id", "name", "subdomain", "is_active", "custom_domain", "custom_domain_status", "features", "subscription_id", "created_at", "updated_at"]
 
     @field_validator('custom_domain_status')
     def custom_domain_status_validate_enum(cls, value):

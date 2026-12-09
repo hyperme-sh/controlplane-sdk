@@ -37,7 +37,6 @@ class StorageSettingsDto(BaseModel):
     azure_connection_string: Optional[StrictStr] = None
     azure_container_name: Optional[StrictStr] = None
     updated_by_user_id: Optional[StrictStr] = None
-    _properties: ClassVar[List[str]] = ["provider", "is_enabled", "region", "aws_access_key", "aws_secret_key", "aws_bucket_name", "azure_connection_string", "azure_container_name", "updated_by_user_id"]
 
     @field_validator('provider')
     def provider_validate_enum(cls, value):

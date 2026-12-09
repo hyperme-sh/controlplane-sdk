@@ -34,7 +34,6 @@ class PurchaseResponse(BaseModel):
     tenant_id: StrictStr
     status: StrictStr
     license_key: Optional[StrictStr]
-    _properties: ClassVar[List[str]] = ["id", "listing_id", "buyer_id", "tenant_id", "status", "license_key"]
 
     model_config = ConfigDict(
         populate_by_name=True,

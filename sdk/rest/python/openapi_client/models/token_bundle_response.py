@@ -32,7 +32,6 @@ class TokenBundleResponse(BaseModel):
     refresh_token: Optional[StrictStr] = None
     expires_in: Optional[StrictInt] = None
     token_type: Optional[StrictStr] = 'Bearer'
-    _properties: ClassVar[List[str]] = ["access_token", "refresh_token", "expires_in", "token_type"]
 
     model_config = ConfigDict(
         populate_by_name=True,

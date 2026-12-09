@@ -41,7 +41,6 @@ class WalletPaymentWalletDepositStatus(BaseModel):
     status: StrictStr
     token_contract_address: Optional[StrictStr] = '0x036cbd53842c5426634e7929541ec2318f3dcf7e'
     token_currency: Optional[StrictStr] = 'usdc'
-    _properties: ClassVar[List[str]] = ["amount_cents", "billing_record_id", "chain_id", "currency", "deposit_address", "lease_id", "network", "payer_mismatch", "provider_status", "settled", "status", "token_contract_address", "token_currency"]
 
     model_config = ConfigDict(
         populate_by_name=True,

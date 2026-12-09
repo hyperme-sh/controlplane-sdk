@@ -39,7 +39,6 @@ class InferenceRecordResponse(BaseModel):
     cost_usd: StrictStr
     billing_mode: StrictStr
     budget_id: Optional[StrictStr] = None
-    _properties: ClassVar[List[str]] = ["id", "created_at", "user_id", "model", "input_tokens", "output_tokens", "cost_usd", "billing_mode", "budget_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

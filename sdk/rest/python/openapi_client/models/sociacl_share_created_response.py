@@ -32,7 +32,6 @@ class SociaclShareCreatedResponse(BaseModel):
     share_id: StrictStr
     token: Annotated[str, Field(min_length=16, strict=True, max_length=512)]
     public: SociACLShareLinkPublic
-    _properties: ClassVar[List[str]] = ["share_id", "token", "public"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -37,7 +37,6 @@ class SociACLPredicate(BaseModel):
     member_of_group_id: Optional[StrictStr] = None
     cross_network_handle_allowlist: Optional[List[StrictStr]] = Field(default=None, description="If set, requester handle must match one entry (exact).")
     cross_network_handle_blocklist: Optional[List[StrictStr]] = None
-    _properties: ClassVar[List[str]] = ["min_verification_level", "min_vouch_count", "max_distance_km", "required_political_tolerance", "member_of_group_id", "cross_network_handle_allowlist", "cross_network_handle_blocklist"]
 
     model_config = ConfigDict(
         populate_by_name=True,

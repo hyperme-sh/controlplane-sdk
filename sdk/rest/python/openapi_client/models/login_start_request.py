@@ -29,7 +29,6 @@ class LoginStartRequest(BaseModel):
     LoginStartRequest
     """ # noqa: E501
     identity_provider_hint: Optional[StrictStr] = Field(default=None, description="Keycloak broker alias (e.g. google, github, microsoft) passed as kc_idp_hint.")
-    _properties: ClassVar[List[str]] = ["identity_provider_hint"]
 
     model_config = ConfigDict(
         populate_by_name=True,

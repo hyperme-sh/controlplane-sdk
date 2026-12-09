@@ -34,7 +34,6 @@ class AuthMeResponse(BaseModel):
     tenant_id: Optional[StrictStr] = None
     roles: Optional[List[StrictStr]] = None
     scopes: Optional[List[StrictStr]] = None
-    _properties: ClassVar[List[str]] = ["sub", "email", "preferred_username", "tenant_id", "roles", "scopes"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -31,7 +31,6 @@ class WalletAuthSiweNonceRequest(BaseModel):
     """ # noqa: E501
     address: StrictStr = Field(description="EIP-55 or hex wallet the identified person will sign.")
     chain_id: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
-    _properties: ClassVar[List[str]] = ["address", "chain_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

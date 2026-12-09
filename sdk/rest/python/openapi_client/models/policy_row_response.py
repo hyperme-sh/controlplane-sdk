@@ -36,7 +36,6 @@ class PolicyRowResponse(BaseModel):
     v3: Optional[StrictStr]
     v4: Optional[StrictStr]
     v5: Optional[StrictStr]
-    _properties: ClassVar[List[str]] = ["id", "ptype", "v0", "v1", "v2", "v3", "v4", "v5"]
 
     model_config = ConfigDict(
         populate_by_name=True,

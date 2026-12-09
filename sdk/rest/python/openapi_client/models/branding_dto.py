@@ -40,7 +40,6 @@ class BrandingDto(BaseModel):
     app_name: Optional[StrictStr] = 'SaaS Org'
     favicon_url: Optional[StrictStr] = None
     logo_url: Optional[StrictStr] = None
-    _properties: ClassVar[List[str]] = ["id", "logo_type", "contact_info", "theme_config", "tenant_id", "created_at", "updated_at", "app_name", "favicon_url", "logo_url"]
 
     @field_validator('logo_type')
     def logo_type_validate_enum(cls, value):

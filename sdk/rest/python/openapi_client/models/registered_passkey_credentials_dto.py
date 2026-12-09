@@ -36,7 +36,6 @@ class RegisteredPasskeyCredentialsDto(BaseModel):
     transports: Optional[List[AuthenticatorTransport]] = None
     created_at: datetime
     last_used_at: Optional[datetime] = None
-    _properties: ClassVar[List[str]] = ["credential_id", "public_key", "sigin_count", "transports", "created_at", "last_used_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,

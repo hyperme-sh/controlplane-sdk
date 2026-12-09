@@ -30,7 +30,6 @@ class PolicyRuleDelete(BaseModel):
     """ # noqa: E501
     ptype: Annotated[str, Field(min_length=1, strict=True, max_length=64)]
     rule: Annotated[List[StrictStr], Field(min_length=1, max_length=6)]
-    _properties: ClassVar[List[str]] = ["ptype", "rule"]
 
     model_config = ConfigDict(
         populate_by_name=True,

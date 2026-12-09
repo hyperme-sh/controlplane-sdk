@@ -29,7 +29,6 @@ class BudgetAllocateRequest(BaseModel):
     BudgetAllocateRequest
     """ # noqa: E501
     delta_lamports: Annotated[int, Field(strict=True, ge=1)]
-    _properties: ClassVar[List[str]] = ["delta_lamports"]
 
     model_config = ConfigDict(
         populate_by_name=True,

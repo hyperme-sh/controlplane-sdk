@@ -31,7 +31,6 @@ class AIAskRequestDto(BaseModel):
     question: StrictStr
     model_name: Optional[StrictStr] = None
     session_id: Optional[StrictStr] = None
-    _properties: ClassVar[List[str]] = ["question", "model_name", "session_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

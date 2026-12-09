@@ -31,7 +31,6 @@ class ApiKeyCreateRequest(BaseModel):
     """ # noqa: E501
     name: Optional[Annotated[str, Field(strict=True, max_length=256)]] = None
     scopes: Optional[List[StrictStr]] = None
-    _properties: ClassVar[List[str]] = ["name", "scopes"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -34,7 +34,6 @@ class RoleListDto(BaseModel):
     total: StrictInt
     has_previous: StrictBool
     has_next: StrictBool
-    _properties: ClassVar[List[str]] = ["roles", "skip", "limit", "total", "has_previous", "has_next"]
 
     model_config = ConfigDict(
         populate_by_name=True,

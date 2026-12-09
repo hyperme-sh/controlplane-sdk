@@ -33,7 +33,6 @@ class ValidationError(BaseModel):
     type: StrictStr
     input: Optional[Any] = None
     ctx: Optional[Dict[str, Any]] = None
-    _properties: ClassVar[List[str]] = ["loc", "msg", "type", "input", "ctx"]
 
     model_config = ConfigDict(
         populate_by_name=True,

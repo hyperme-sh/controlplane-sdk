@@ -34,7 +34,6 @@ class AuditLogListDto(BaseModel):
     has_previous: StrictBool
     limit: StrictInt
     skip: StrictInt
-    _properties: ClassVar[List[str]] = ["total", "logs", "has_next", "has_previous", "limit", "skip"]
 
     model_config = ConfigDict(
         populate_by_name=True,

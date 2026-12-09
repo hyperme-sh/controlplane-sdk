@@ -37,7 +37,6 @@ class UpdateBrandingDto(BaseModel):
     tenant_id: Optional[StrictStr] = None
     logo_url: Optional[StrictStr] = None
     logo_type: Optional[StrictStr] = None
-    _properties: ClassVar[List[str]] = ["identity", "contact_info", "theme_config", "tenant_id", "logo_url", "logo_type"]
 
     @field_validator('logo_type')
     def logo_type_validate_enum(cls, value):

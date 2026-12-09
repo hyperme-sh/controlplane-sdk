@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -223,8 +224,10 @@ def _normalize_python_model_metadata(root: Path) -> list[str]:
     for path in sorted((root / "openapi_client/models").glob("*.py")):
         text = path.read_text(encoding="utf-8")
         if "__properties: ClassVar[" in text:
-            text = text.replace("__properties: ClassVar[", "_properties: ClassVar[")
-            text = text.replace("cls.__properties", "cls._properties")
+            if "cls.__properties" in text:
+                text = text.replace("__properties", "_properties")
+            else:
+                text = re.sub(r"^    __properties: ClassVar\[.*\n", "", text, flags=re.MULTILINE)
             path.write_text(text, encoding="utf-8")
             changed.append(path.relative_to(root).as_posix())
     return changed
