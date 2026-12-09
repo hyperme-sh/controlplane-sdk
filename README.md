@@ -1,6 +1,6 @@
 # Control plane SDK
 
-Generated REST clients, protocol snapshots, and auth examples for the [Hypermesh](https://github.com/hyperme-sh) control plane. The Python distribution is [`controlplane-sdk`](pyproject.toml) **0.2.0**. It installs `openapi_client` (the generated REST client) and `spanopticon_sdk_gen` (export, generation, and structural diff helpers).
+Generated REST clients, protocol snapshots, and auth examples for the [Hypermesh](https://github.com/hyperme-sh) control plane. The Python distribution is [`controlplane-sdk`](pyproject.toml) **0.2.1**. It installs `openapi_client` (the generated REST client) and `spanopticon_sdk_gen` (export, generation, and structural diff helpers).
 
 ## Why
 
@@ -27,7 +27,7 @@ Auth examples are hand-written under [`sdk/auth`](sdk/auth): PKCE, the device au
 
 Install `controlplane-sdk` in an environment where `openapi_client` comes from this distribution. Another distribution that publishes the same top-level package name occupies the same import.
 
-Generated template names and versions (including `openapi_client` 1.0.0) remain recorded template metadata, not separate releases. Repository URLs and Apache-2.0 licensing are applied during generation. Use the root `controlplane-sdk` **0.2.0** Python build. See [consumer qualification and distribution scope](docs/sdk-consumer-qualification.md).
+Generated template names and versions (including `openapi_client` 1.0.0) remain recorded template metadata, not separate releases. Repository URLs and Apache-2.0 licensing are applied during generation. Use the root `controlplane-sdk` **0.2.1** Python build. See [consumer qualification and distribution scope](docs/sdk-consumer-qualification.md).
 
 See the [lease contract and payment-provider specification](docs/contract-payment-provider.md) for currency, settlement and provider failure handling.
 
@@ -42,7 +42,7 @@ uv venv --python 3.13
 uv pip install "controlplane-sdk @ git+https://github.com/hyperme-sh/controlplane-sdk.git"
 ```
 
-`pip install` with the same URL works. The checkout you build from is package version **0.2.0**.
+`pip install` with the same URL works. The checkout you build from is package version **0.2.1**.
 
 Point the client at a control plane origin and a bearer token. The client default host is `http://localhost` when `host` is omitted.
 
@@ -194,7 +194,7 @@ or wrapped in source-bundle containers.
 
 ## Release and versioning
 
-The Python package in this checkout is `controlplane-sdk` **0.2.0** (`pyproject.toml`).
+The Python package in this checkout is `controlplane-sdk` **0.2.1** (`pyproject.toml`).
 The OpenAPI document version is **1.0.0**, and the package is on release
 line **0.2**. The package release publisher is retired. This library has no standalone runtime image or TEST channel. Consuming
 services publish their own GHCR containers and follow moving TEST channels.

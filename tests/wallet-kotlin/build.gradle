@@ -1,4 +1,10 @@
+buildscript {
+    configurations.classpath { resolutionStrategy.activateDependencyLocking() }
+}
 plugins { id 'org.jetbrains.kotlin.jvm' version '2.4.21' }
+
+dependencyLocking { lockAllConfigurations() }
+
 repositories { mavenCentral() }
 dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0'

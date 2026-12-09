@@ -1,5 +1,6 @@
 """Apply repository ownership metadata without changing package names or versions."""
 from pathlib import Path
+from shutil import copyfile
 
 NOTICE = '''> Generated source tree; not a separately published package. Recorded template
 > names and versions are retained. See the repository root for supported consumers
@@ -73,11 +74,17 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
 
 
 
-def install_kotlin_dependency_metadata(root: Path) -> list[str]:
-    """Keep the generated Gradle build aligned with the tested Kotlin dependencies."""
+def install_kotlin_dependency_metadata(root: Path, lock_source: Path) -> list[str]:
+    """Apply the tested Kotlin dependency declarations and Gradle locks."""
     path = root / 'build.gradle'
     text = path.read_text(encoding='utf-8')
     replacements = (
+        ("buildscript {\n", "buildscript {\n    configurations.classpath { resolutionStrategy.activateDependencyLocking() }\n", 1),
+        (
+            "apply plugin: 'com.diffplug.spotless'\n",
+            "apply plugin: 'com.diffplug.spotless'\n\ndependencyLocking { lockAllConfigurations() }\n",
+            1,
+        ),
         ("ext.kotlin_version = '1.9.23'", "ext.kotlin_version = '2.4.21'", 1),
         ("ext.retrofitVersion = '2.10.0'", "ext.retrofitVersion = '3.0.0'", 1),
         ('kotlinx-coroutines-core:1.8.0', 'kotlinx-coroutines-core:1.11.0', 1),
@@ -90,4 +97,7 @@ def install_kotlin_dependency_metadata(root: Path) -> list[str]:
             raise ValueError(f'Unexpected Kotlin generator metadata in {path.name}: {original!r}')
         text = text.replace(original, replacement)
     path.write_text(text, encoding='utf-8')
-    return [path.name]
+    lockfiles = ["buildscript-gradle.lockfile", "gradle.lockfile"]
+    for name in lockfiles:
+        copyfile(lock_source / name, root / name)
+    return [path.name, *lockfiles]
