@@ -29,6 +29,8 @@ Install `controlplane-sdk` in an environment where `openapi_client` comes from t
 
 Generated template names and versions (including `openapi_client` 1.0.0) remain recorded template metadata, not separate releases. Repository URLs and Apache-2.0 licensing are applied during generation. Use the root `controlplane-sdk` **0.2.0** Python build. See [consumer qualification and distribution scope](docs/sdk-consumer-qualification.md).
 
+See the [lease contract and payment-provider specification](docs/contract-payment-provider.md) for currency, settlement and provider failure handling.
+
 ## Practical use
 
 Python **3.13**. The package requires `>=3.13`. CI installs [uv](https://docs.astral.sh/uv/) **0.11.26**.
