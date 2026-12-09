@@ -29,7 +29,7 @@ class PermissionDto(BaseModel):
     """ # noqa: E501
     name: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name"]
+    _properties: ClassVar[List[str]] = ["name"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,7 +93,7 @@ class PermissionDto(BaseModel):
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
-            if _key not in cls.__properties:
+            if _key not in cls._properties:
                 _obj.additional_properties[_key] = obj.get(_key)
 
         return _obj

@@ -28,7 +28,6 @@ class IdentityDto(BaseModel):
     IdentityDto
     """ # noqa: E501
     app_name: Optional[StrictStr] = 'SaaS Org'
-    __properties: ClassVar[List[str]] = ["app_name"]
 
     model_config = ConfigDict(
         populate_by_name=True,

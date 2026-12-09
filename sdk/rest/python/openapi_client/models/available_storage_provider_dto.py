@@ -41,7 +41,6 @@ class AvailableStorageProviderDto(BaseModel):
     created_at: StrictStr
     updated_at: StrictStr
     tenant_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["provider", "is_enabled", "region", "aws_access_key", "aws_secret_key", "aws_bucket_name", "azure_connection_string", "azure_container_name", "updated_by_user_id", "id", "created_at", "updated_at", "tenant_id"]
 
     @field_validator('provider')
     def provider_validate_enum(cls, value):

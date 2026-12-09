@@ -39,7 +39,6 @@ class CreateUserDto(BaseModel):
     password: Optional[StrictStr] = None
     sub_domain: Optional[StrictStr] = None
     keycloak_sub: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["first_name", "last_name", "email", "gender", "tenant_id", "role_id", "sso_provider_id", "password", "sub_domain", "keycloak_sub"]
 
     model_config = ConfigDict(
         populate_by_name=True,

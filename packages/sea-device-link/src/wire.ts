@@ -7,7 +7,7 @@ export const fail = (code: ConstructorParameters<typeof LinkError>[0]): never =>
 export function record(value: unknown, keys: string[]): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return fail('invalid');
   const row = value as Record<string, unknown>;
-  if (Object.keys(row).sort().join(',') !== [...keys].sort().join(',')) return fail('invalid');
+  if (Object.keys(row).length !== keys.length || !keys.every(key => Object.prototype.propertyIsEnumerable.call(row, key))) return fail('invalid');
   return row;
 }
 export function text(value: unknown, max = 256): string {
@@ -21,7 +21,7 @@ export function integer(value: unknown): number {
 export function b64(bytes: Uint8Array): string {
   let out = '';
   for (const byte of bytes) out += String.fromCharCode(byte);
-  return btoa(out).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  return btoa(out).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 }
 export function unb64(value: unknown, min: number, max = min): Uint8Array<ArrayBuffer> {
   if (typeof value !== 'string' || value.length > Math.ceil(max * 4 / 3) || !/^[A-Za-z0-9_-]+$/.test(value)) return fail('invalid');

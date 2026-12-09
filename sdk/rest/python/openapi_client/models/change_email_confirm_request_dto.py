@@ -28,7 +28,6 @@ class ChangeEmailConfirmRequestDto(BaseModel):
     ChangeEmailConfirmRequestDto
     """ # noqa: E501
     token: StrictStr
-    __properties: ClassVar[List[str]] = ["token"]
 
     model_config = ConfigDict(
         populate_by_name=True,

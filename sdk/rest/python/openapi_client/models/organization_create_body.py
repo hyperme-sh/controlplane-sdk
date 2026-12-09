@@ -29,7 +29,6 @@ class OrganizationCreateBody(BaseModel):
     OrganizationCreateBody
     """ # noqa: E501
     legal_name: Annotated[str, Field(min_length=1, strict=True, max_length=512)]
-    __properties: ClassVar[List[str]] = ["legal_name"]
 
     model_config = ConfigDict(
         populate_by_name=True,

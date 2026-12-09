@@ -33,7 +33,6 @@ class WalletAuthValidationError(BaseModel):
     loc: List[ValidationErrorLocInner]
     msg: StrictStr
     type: StrictStr
-    __properties: ClassVar[List[str]] = ["ctx", "input", "loc", "msg", "type"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -30,7 +30,6 @@ class InternalValidateRequest(BaseModel):
     """ # noqa: E501
     api_key: Annotated[str, Field(min_length=8, strict=True)] = Field(description="key_prefix.secret")
     tenant_id: StrictStr
-    __properties: ClassVar[List[str]] = ["api_key", "tenant_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

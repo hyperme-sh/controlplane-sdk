@@ -31,7 +31,6 @@ class WalletPaymentPayoutChallenge(BaseModel):
     chain_id: StrictInt
     message: StrictStr
     nonce: StrictStr
-    __properties: ClassVar[List[str]] = ["address", "chain_id", "message", "nonce"]
 
     model_config = ConfigDict(
         populate_by_name=True,

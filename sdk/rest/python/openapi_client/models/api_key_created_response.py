@@ -37,7 +37,6 @@ class ApiKeyCreatedResponse(BaseModel):
     revoked_at: Optional[StrictStr] = None
     secret_plaintext: StrictStr = Field(description="Full key prefix.secret — store securely; never shown again.")
     api_key: StrictStr = Field(description="Alias for prefix.secret")
-    __properties: ClassVar[List[str]] = ["id", "tenant_id", "key_prefix", "name", "scopes", "created_at", "revoked_at", "secret_plaintext", "api_key"]
 
     model_config = ConfigDict(
         populate_by_name=True,

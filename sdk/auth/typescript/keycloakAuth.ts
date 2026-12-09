@@ -26,7 +26,7 @@ export async function pkceChallengeS256(verifier: string): Promise<string> {
   const bytes = new Uint8Array(digest);
   let bin = "";
   bytes.forEach((b) => (bin += String.fromCharCode(b)));
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
 
 export function buildAuthorizeUrl(params: {

@@ -28,7 +28,6 @@ class EnforceResponse(BaseModel):
     EnforceResponse
     """ # noqa: E501
     allow: StrictBool
-    __properties: ClassVar[List[str]] = ["allow"]
 
     model_config = ConfigDict(
         populate_by_name=True,

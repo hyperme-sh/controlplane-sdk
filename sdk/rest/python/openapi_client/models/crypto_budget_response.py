@@ -34,7 +34,6 @@ class CryptoBudgetResponse(BaseModel):
     ceiling_lamports: StrictInt
     allocated_lamports: StrictInt
     label: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "owner_pubkey", "mint_pubkey", "ceiling_lamports", "allocated_lamports", "label"]
 
     model_config = ConfigDict(
         populate_by_name=True,

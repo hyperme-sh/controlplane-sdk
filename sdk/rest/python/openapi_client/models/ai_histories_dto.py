@@ -30,7 +30,6 @@ class AIHistoriesDto(BaseModel):
     """ # noqa: E501
     id: StrictStr
     histories: List[AIHistoryDto]
-    __properties: ClassVar[List[str]] = ["id", "histories"]
 
     model_config = ConfigDict(
         populate_by_name=True,

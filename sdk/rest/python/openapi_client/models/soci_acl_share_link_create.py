@@ -40,7 +40,6 @@ class SociACLShareLinkCreate(BaseModel):
     mode: SociACLShareMode
     expires_at: Optional[StrictStr] = Field(default=None, description="ISO8601; omit for no expiry")
     max_uses: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
-    __properties: ClassVar[List[str]] = ["resource_kind", "owner_user_id", "group_id", "resource_descriptor", "predicate", "mode", "expires_at", "max_uses"]
 
     model_config = ConfigDict(
         populate_by_name=True,

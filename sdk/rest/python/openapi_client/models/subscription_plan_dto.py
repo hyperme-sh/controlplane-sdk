@@ -35,7 +35,6 @@ class SubscriptionPlanDto(BaseModel):
     actor: StrictStr = Field(description="who it is applied to, If end_user, then user_id must be set")
     user_id: Optional[StrictStr] = Field(description="The end user who has this subscription, if applicable")
     plan_id: StrictStr = Field(description="Corresponding processor plan reference")
-    __properties: ClassVar[List[str]] = ["id", "plan_level", "is_trial", "tenant_id", "actor", "user_id", "plan_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -28,7 +28,6 @@ class RefreshTokenRequest(BaseModel):
     RefreshTokenRequest
     """ # noqa: E501
     refresh_token: StrictStr
-    __properties: ClassVar[List[str]] = ["refresh_token"]
 
     model_config = ConfigDict(
         populate_by_name=True,

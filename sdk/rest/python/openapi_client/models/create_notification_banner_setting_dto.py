@@ -30,7 +30,6 @@ class CreateNotificationBannerSettingDto(BaseModel):
     """ # noqa: E501
     is_enabled: StrictBool
     message: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["is_enabled", "message"]
 
     model_config = ConfigDict(
         populate_by_name=True,

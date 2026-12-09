@@ -33,7 +33,6 @@ class UpdateSSOSettingsDto(BaseModel):
     client_id: Optional[StrictStr] = None
     client_secret: Optional[StrictStr] = None
     scopes: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["enabled", "provider", "client_id", "client_secret", "scopes"]
 
     @field_validator('provider')
     def provider_validate_enum(cls, value):

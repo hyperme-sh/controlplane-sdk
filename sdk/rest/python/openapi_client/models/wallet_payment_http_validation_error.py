@@ -29,7 +29,6 @@ class WalletPaymentHTTPValidationError(BaseModel):
     WalletPaymentHTTPValidationError
     """ # noqa: E501
     detail: Optional[List[WalletPaymentValidationError]] = None
-    __properties: ClassVar[List[str]] = ["detail"]
 
     model_config = ConfigDict(
         populate_by_name=True,

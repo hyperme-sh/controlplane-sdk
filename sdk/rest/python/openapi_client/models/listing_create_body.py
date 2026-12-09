@@ -36,7 +36,6 @@ class ListingCreateBody(BaseModel):
     price_amount: Optional[Annotated[int, Field(strict=True, ge=0)]] = None
     metadata: Optional[Dict[str, Any]] = None
     is_public: Optional[StrictBool] = False
-    __properties: ClassVar[List[str]] = ["title", "description", "listing_type", "price_type", "price_amount", "metadata", "is_public"]
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -30,7 +30,6 @@ class RecoveryProofRequest(BaseModel):
     """ # noqa: E501
     proof_type: Optional[StrictStr] = 'split_key_stub'
     payload: Optional[Dict[str, Any]] = None
-    __properties: ClassVar[List[str]] = ["proof_type", "payload"]
 
     @field_validator('proof_type')
     def proof_type_validate_enum(cls, value):

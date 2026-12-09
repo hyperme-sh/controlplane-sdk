@@ -29,7 +29,6 @@ class UserPreferenceDto(BaseModel):
     """ # noqa: E501
     user_id: StrictStr
     preferences: Dict[str, Any]
-    __properties: ClassVar[List[str]] = ["user_id", "preferences"]
 
     model_config = ConfigDict(
         populate_by_name=True,

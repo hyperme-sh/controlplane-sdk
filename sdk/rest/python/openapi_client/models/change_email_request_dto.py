@@ -28,7 +28,6 @@ class ChangeEmailRequestDto(BaseModel):
     ChangeEmailRequestDto
     """ # noqa: E501
     new_email: StrictStr
-    __properties: ClassVar[List[str]] = ["new_email"]
 
     model_config = ConfigDict(
         populate_by_name=True,

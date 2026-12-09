@@ -30,7 +30,6 @@ class FeatureDto(BaseModel):
     """ # noqa: E501
     name: Feature
     enabled: StrictBool
-    __properties: ClassVar[List[str]] = ["name", "enabled"]
 
     model_config = ConfigDict(
         populate_by_name=True,

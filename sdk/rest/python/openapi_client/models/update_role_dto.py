@@ -33,7 +33,6 @@ class UpdateRoleDto(BaseModel):
     description: Optional[StrictStr] = None
     tenant_id: Optional[StrictStr] = None
     permissions: Optional[List[Permission]] = None
-    __properties: ClassVar[List[str]] = ["name", "description", "tenant_id", "permissions"]
 
     model_config = ConfigDict(
         populate_by_name=True,

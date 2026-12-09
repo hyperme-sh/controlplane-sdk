@@ -31,7 +31,6 @@ class WalletPaymentSubmitRequest(BaseModel):
     message: Annotated[str, Field(min_length=1, strict=True, max_length=4096)]
     nonce: Annotated[str, Field(min_length=64, strict=True, max_length=64)]
     signature: Annotated[str, Field(min_length=4, strict=True, max_length=32770)]
-    __properties: ClassVar[List[str]] = ["message", "nonce", "signature"]
 
     @field_validator('nonce')
     def nonce_validate_regular_expression(cls, value):

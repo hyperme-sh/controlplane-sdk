@@ -39,7 +39,6 @@ class WalletPaymentWalletCapabilities(BaseModel):
     refund_recovery: Optional[StrictStr] = 'owner_managed'
     settlement_authority: Optional[StrictStr] = 'verified_provider_confirmation'
     usdc_host_enrollment: StrictBool
-    __properties: ClassVar[List[str]] = ["accounting_effect", "checkout_creation", "contract_version", "deposit_creation", "deposit_observation", "enterprise_units_redeemable", "mode", "payout_address_proof", "production_payments", "refund_recovery", "settlement_authority", "usdc_host_enrollment"]
 
     model_config = ConfigDict(
         populate_by_name=True,

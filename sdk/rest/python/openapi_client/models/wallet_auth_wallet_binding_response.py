@@ -32,7 +32,6 @@ class WalletAuthWalletBindingResponse(BaseModel):
     email: Optional[StrictStr] = None
     keycloak_sub: StrictStr
     wallet_address: StrictStr
-    __properties: ClassVar[List[str]] = ["bound", "email", "keycloak_sub", "wallet_address"]
 
     model_config = ConfigDict(
         populate_by_name=True,

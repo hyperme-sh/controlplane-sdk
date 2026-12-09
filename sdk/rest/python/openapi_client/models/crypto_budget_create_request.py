@@ -32,7 +32,6 @@ class CryptoBudgetCreateRequest(BaseModel):
     ceiling_lamports: Annotated[int, Field(le=-9223372036854775616, strict=True, ge=0)]
     mint_pubkey: Annotated[str, Field(min_length=32, strict=True, max_length=64)]
     label: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None
-    __properties: ClassVar[List[str]] = ["ceiling_lamports", "mint_pubkey", "label"]
 
     model_config = ConfigDict(
         populate_by_name=True,

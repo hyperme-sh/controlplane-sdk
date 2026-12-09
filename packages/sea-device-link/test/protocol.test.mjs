@@ -25,6 +25,8 @@ test('QR and camera-free representation are identical public-only request bytes'
   assert.equal(encoded.includes('priv'), false);
   for (const input of ['', encoded + '=', 'https://wrong.example', 'sea-link-v1:!!!!', 'sea-link-v1:' + 'a'.repeat(6000)]) assert.throws(() => decodeRequest(input), refuses('invalid'));
   assert.throws(() => encodeRequest({...f.receiver.request, extra: true}), refuses('invalid'));
+  const { expiresAt, receiverKey, ...rest } = f.receiver.request;
+  assert.throws(() => encodeRequest({ ...rest, 'expiresAt,receiverKey': [expiresAt, receiverKey] }), refuses('invalid'));
 });
 test('both endpoints require complete independent comparison before transfer', async () => {
   const f = await fixture();

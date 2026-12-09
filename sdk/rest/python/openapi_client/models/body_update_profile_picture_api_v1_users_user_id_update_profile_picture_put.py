@@ -28,7 +28,6 @@ class BodyUpdateProfilePictureApiV1UsersUserIdUpdateProfilePicturePut(BaseModel)
     BodyUpdateProfilePictureApiV1UsersUserIdUpdateProfilePicturePut
     """ # noqa: E501
     file: StrictStr
-    __properties: ClassVar[List[str]] = ["file"]
 
     model_config = ConfigDict(
         populate_by_name=True,

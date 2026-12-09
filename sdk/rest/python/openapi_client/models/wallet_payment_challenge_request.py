@@ -30,7 +30,6 @@ class WalletPaymentChallengeRequest(BaseModel):
     """ # noqa: E501
     address: Annotated[str, Field(strict=True)]
     chain_id: StrictInt
-    __properties: ClassVar[List[str]] = ["address", "chain_id"]
 
     @field_validator('address')
     def address_validate_regular_expression(cls, value):

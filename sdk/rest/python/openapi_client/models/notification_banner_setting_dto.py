@@ -34,7 +34,6 @@ class NotificationBannerSettingDto(BaseModel):
     tenant_id: Optional[StrictStr] = None
     created_at: Optional[StrictStr] = None
     updated_at: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["is_enabled", "message", "id", "tenant_id", "created_at", "updated_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,

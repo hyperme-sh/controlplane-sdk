@@ -34,7 +34,6 @@ class AuditLogDto(BaseModel):
     user_id: Optional[StrictStr] = None
     timestamp: Optional[StrictStr] = '2026-03-31T19:38:43.792086'
     tenant_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["entity", "action", "changes", "user_id", "timestamp", "tenant_id"]
 
     @field_validator('action')
     def action_validate_enum(cls, value):

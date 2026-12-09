@@ -30,7 +30,6 @@ class WalletAuthSiweBindRequest(BaseModel):
     """ # noqa: E501
     message: Annotated[str, Field(strict=True, max_length=16384)] = Field(description="EIP-4361 SIWE message. Signature is verified, not stored.")
     signature: Annotated[str, Field(strict=True, max_length=32770)] = Field(description="personal_sign of message. Never persisted.")
-    __properties: ClassVar[List[str]] = ["message", "signature"]
 
     model_config = ConfigDict(
         populate_by_name=True,

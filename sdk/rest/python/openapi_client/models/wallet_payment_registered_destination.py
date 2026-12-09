@@ -33,7 +33,6 @@ class WalletPaymentRegisteredDestination(BaseModel):
     host_org_id: StrictStr
     tenant_id: StrictStr
     verified_at: datetime
-    __properties: ClassVar[List[str]] = ["address", "chain_id", "host_org_id", "tenant_id", "verified_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,

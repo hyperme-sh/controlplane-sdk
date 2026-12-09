@@ -29,7 +29,6 @@ class PurchaseListingBody(BaseModel):
     PurchaseListingBody
     """ # noqa: E501
     billing_record_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["billing_record_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,

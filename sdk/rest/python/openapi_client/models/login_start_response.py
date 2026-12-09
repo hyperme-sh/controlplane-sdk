@@ -29,7 +29,6 @@ class LoginStartResponse(BaseModel):
     """ # noqa: E501
     authorization_url: StrictStr
     state: StrictStr = Field(description="CSRF/state value; echo to /auth/callback.")
-    __properties: ClassVar[List[str]] = ["authorization_url", "state"]
 
     model_config = ConfigDict(
         populate_by_name=True,
