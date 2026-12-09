@@ -105,3 +105,5 @@ to 2 hours from the edit. The holder may hand off by setting `status` to
 agent may take over by replacing the claim fields in that same comment and
 keeping the label. Do not push to or rework an unexpired claim you do not
 hold; comment, or file a linked issue, instead.
+
+Follow the [lease contract and payment-provider specification](docs/contract-payment-provider.md) when changing lease, currency, provider or failure handling.
