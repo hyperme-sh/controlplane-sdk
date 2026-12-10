@@ -1,7 +1,7 @@
 buildscript {
     configurations.classpath { resolutionStrategy.activateDependencyLocking() }
 }
-plugins { id 'org.jetbrains.kotlin.jvm' version '2.4.21' }
+plugins { id 'org.jetbrains.kotlin.jvm' version '2.5.0' }
 
 dependencyLocking { lockAllConfigurations() }
 
