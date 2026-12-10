@@ -5,7 +5,7 @@ export async function fixture() {
   let clock = 1000000;
   const options = { now: () => clock };
   const pair = async (name) => {
-    const p = await crypto.subtle.generateKey({ name, namedCurve: 'P-256' }, true, name === 'ECDSA' ? ['sign', 'verify'] : ['deriveBits']);
+    const p = await crypto.subtle.generateKey({ name, namedCurve: name === 'ECDSA' ? 'P-384' : 'P-256' }, true, name === 'ECDSA' ? ['sign', 'verify'] : ['deriveBits']);
     return crypto.subtle.exportKey('jwk', p.privateKey);
   };
   const signing = await pair('ECDSA'), encryption = await pair('ECDH'), retired = await pair('ECDH');

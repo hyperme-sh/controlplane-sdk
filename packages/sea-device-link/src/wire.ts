@@ -31,11 +31,11 @@ export function unb64(value: unknown, min: number, max = min): Uint8Array<ArrayB
   if (bytes.length < min || bytes.length > max || b64(bytes) !== value) return fail('invalid');
   return bytes;
 }
-export function point(value: unknown): string {
-  const s = text(value, 87);
+export function point(value: unknown, coordinateBytes: 32 | 48 = 32): string {
+  const s = text(value, 2 * Math.ceil(coordinateBytes * 4 / 3) + 1);
   const parts = s.split('.');
   if (parts.length !== 2) return fail('invalid');
-  unb64(parts[0], 32); unb64(parts[1], 32);
+  unb64(parts[0], coordinateBytes); unb64(parts[1], coordinateBytes);
   return s;
 }
 function origin(value: unknown): string {
@@ -54,7 +54,7 @@ export function identity(value: unknown): Identity {
   const r = record(value, ['principal', 'pub', 'epub', 'rotationSeq']);
   const seq = integer(r.rotationSeq);
   if (seq > 1024) return fail('invalid');
-  return { principal: point(r.principal), pub: point(r.pub), epub: point(r.epub), rotationSeq: seq };
+  return { principal: point(r.principal, 48), pub: point(r.pub, 48), epub: point(r.epub), rotationSeq: seq };
 }
 export function request(value: unknown): Request {
   const r = record(value, ['v', 'session', 'receiverKey', 'expiresAt', 'scope']);
