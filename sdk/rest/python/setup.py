@@ -25,7 +25,7 @@ VERSION = "1.0.0"
 PYTHON_REQUIRES = ">= 3.11"
 REQUIRES = [
     "urllib3 >= 2.8.0, < 3.0.0",
-    "python-dateutil >= 2.8.2",
+    "python-dateutil >= 4.0.0",
     "pydantic >= 2.14.4",
     "typing-extensions >= 4.7.1",
 ]

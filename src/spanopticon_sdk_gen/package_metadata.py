@@ -37,16 +37,19 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
     changes = {
         'README.md': [('Python 3.8+', 'Python 3.11+')],
         'requirements.txt': [
+            ('python_dateutil >= 2.8.2', 'python_dateutil >= 4.0.0'),
             ('urllib3 >= 1.25.3, < 3.0.0', 'urllib3 >= 2.8.0, < 3.0.0'),
             ('pydantic >= 2', 'pydantic >= 2.14.4'),
         ],
         'setup.py': [
+            ('python-dateutil >= 2.8.2', 'python-dateutil >= 4.0.0'),
             ('PYTHON_REQUIRES = ">= 3.8"', 'PYTHON_REQUIRES = ">= 3.11"'),
             ('urllib3 >= 1.25.3, < 3.0.0', 'urllib3 >= 2.8.0, < 3.0.0'),
             ('pydantic >= 2', 'pydantic >= 2.14.4'),
             ('    install_requires=REQUIRES,', '    python_requires=PYTHON_REQUIRES,\n    install_requires=REQUIRES,'),
         ],
         'pyproject.toml': [
+            ('python-dateutil = ">= 2.8.2"', 'python-dateutil = ">=4.0.0"'),
             ('python = "^3.8"', 'python = "^3.11"'),
             ('urllib3 = ">= 1.25.3 < 3.0.0"', 'urllib3 = ">= 2.8.0 < 3.0.0"'),
             ('pydantic = ">= 2"', 'pydantic = ">= 2.14.4"'),
