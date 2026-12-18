@@ -89,6 +89,7 @@ def install_kotlin_dependency_metadata(root: Path, lock_source: Path) -> list[st
         ),
         ("ext.kotlin_version = '1.9.23'", "ext.kotlin_version = '2.4.21'", 1),
         ("ext.retrofitVersion = '2.10.0'", "ext.retrofitVersion = '3.0.0'", 1),
+        ('com.squareup.okhttp3:logging-interceptor:4.12.0', 'com.squareup.okhttp3:logging-interceptor:5.5.1', 1),
         ('kotlinx-coroutines-core:1.8.0', 'kotlinx-coroutines-core:1.11.0', 1),
         ('jackson-module-kotlin:2.17.1', 'jackson-module-kotlin:2.23.0', 1),
         ('jackson-datatype-jsr310:2.17.1', 'jackson-datatype-jsr310:2.23.0', 1),
