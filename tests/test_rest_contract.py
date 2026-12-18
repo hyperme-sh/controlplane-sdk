@@ -135,13 +135,14 @@ def test_successful_generation_removes_only_obsolete_managed_files(
                 'urllib3 = ">= 1.25.3 < 3.0.0"\n'
                 'pydantic = ">= 2"\n'
                 '[tool.poetry.dev-dependencies]\n'
+                'mypy = ">= 1.5"\n'
                 'pytest = ">= 7.2.1"\n'
                 'pytest-cov = ">= 2.8.1"\n'
                 'types-python-dateutil = ">= 2.8.19.14"\n'
                 'tox = ">= 3.9.0"\n'
             ),
             "test-requirements.txt": (
-                "pytest >= 7.2.1\npytest-cov >= 2.8.1\n"
+                "mypy >= 1.5\npytest >= 7.2.1\npytest-cov >= 2.8.1\n"
                 "types-python-dateutil >= 2.8.19.14\ntox >= 3.9.0\n"
             ),
         }
