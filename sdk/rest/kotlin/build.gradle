@@ -8,7 +8,7 @@ wrapper {
 
 buildscript {
     configurations.classpath { resolutionStrategy.activateDependencyLocking() }
-    ext.kotlin_version = '2.4.21'
+    ext.kotlin_version = '2.5.0'
     ext.retrofitVersion = '3.0.0'
     ext.spotless_version = "6.25.0"
 
@@ -60,8 +60,8 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
     implementation "org.jetbrains.kotlin:kotlin-reflect:$kotlin_version"
-    implementation "com.fasterxml.jackson.module:jackson-module-kotlin:2.23.0"
-    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.0"
+    implementation "com.fasterxml.jackson.module:jackson-module-kotlin:2.23.1"
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.1"
     implementation "com.squareup.okhttp3:logging-interceptor:4.12.0"
     implementation "com.squareup.retrofit2:retrofit:$retrofitVersion"
     implementation "com.squareup.retrofit2:converter-jackson:$retrofitVersion"
