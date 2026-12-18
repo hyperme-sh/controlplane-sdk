@@ -47,19 +47,21 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
             ('    install_requires=REQUIRES,', '    python_requires=PYTHON_REQUIRES,\n    install_requires=REQUIRES,'),
         ],
         'pyproject.toml': [
+            ('mypy = ">= 1.5"', 'mypy = ">=2.4.1"'),
             ('python = "^3.8"', 'python = "^3.11"'),
             ('urllib3 = ">= 1.25.3 < 3.0.0"', 'urllib3 = ">= 2.8.0 < 3.0.0"'),
             ('pydantic = ">= 2"', 'pydantic = ">= 2.14.4"'),
             ('pytest = ">= 7.2.1"', 'pytest = ">= 9.0.3"'),
             ('pytest-cov = ">= 2.8.1"', 'pytest-cov = ">= 7.1.0"'),
             ('types-python-dateutil = ">= 2.8.19.14"', 'types-python-dateutil = ">= 2.9.0.20261122"'),
-            ('tox = ">= 3.9.0"', 'tox = ">= 3.9.0"\nfilelock = ">= 4.2.1"\nvirtualenv = ">= 21.14.9"'),
+            ('tox = ">= 3.9.0"', 'tox = ">=4.67.21"\nfilelock = ">= 4.2.1"\nvirtualenv = ">= 21.14.9"'),
         ],
         'test-requirements.txt': [
+            ('mypy >= 1.5', 'mypy >= 2.4.1'),
             ('pytest >= 7.2.1', 'pytest >= 9.0.3'),
             ('pytest-cov >= 2.8.1', 'pytest-cov >= 7.1.0'),
             ('types-python-dateutil >= 2.8.19.14', 'types-python-dateutil >= 2.9.0.20261122'),
-            ('tox >= 3.9.0', 'tox >= 3.9.0\nfilelock >= 4.2.1\nvirtualenv >= 21.14.9'),
+            ('tox >= 3.9.0', 'tox >= 4.67.21\nfilelock >= 4.2.1\nvirtualenv >= 21.14.9'),
         ],
     }
     for filename, replacements in changes.items():
@@ -88,6 +90,7 @@ def install_kotlin_dependency_metadata(root: Path, lock_source: Path) -> list[st
         ),
         ("ext.kotlin_version = '1.9.23'", "ext.kotlin_version = '2.5.0'", 1),
         ("ext.retrofitVersion = '2.10.0'", "ext.retrofitVersion = '3.0.0'", 1),
+        ('com.squareup.okhttp3:logging-interceptor:4.12.0', 'com.squareup.okhttp3:logging-interceptor:5.5.1', 1),
         ('kotlinx-coroutines-core:1.8.0', 'kotlinx-coroutines-core:1.11.0', 1),
         ('jackson-module-kotlin:2.17.1', 'jackson-module-kotlin:2.23.1', 1),
         ('jackson-datatype-jsr310:2.17.1', 'jackson-datatype-jsr310:2.23.1', 1),
