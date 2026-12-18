@@ -122,15 +122,17 @@ def test_successful_generation_removes_only_obsolete_managed_files(
         )
         packaging = {
             "README.md": "Python 3.8+\n",
-            "requirements.txt": "urllib3 >= 1.25.3, < 3.0.0\npydantic >= 2\n",
+            "requirements.txt": "python_dateutil >= 2.8.2\nurllib3 >= 1.25.3, < 3.0.0\npydantic >= 2\n",
             "setup.py": (
                 'PYTHON_REQUIRES = ">= 3.8"\n'
                 "    install_requires=REQUIRES,\n"
+                "python-dateutil >= 2.8.2\n"
                 "urllib3 >= 1.25.3, < 3.0.0\n"
                 "pydantic >= 2\n"
             ),
             "pyproject.toml": (
                 '[tool.poetry.dependencies]\n'
+                'python-dateutil = ">= 2.8.2"\n'
                 'python = "^3.8"\n'
                 'urllib3 = ">= 1.25.3 < 3.0.0"\n'
                 'pydantic = ">= 2"\n'
