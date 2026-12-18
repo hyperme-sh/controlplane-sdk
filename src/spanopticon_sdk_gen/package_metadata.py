@@ -85,11 +85,11 @@ def install_kotlin_dependency_metadata(root: Path, lock_source: Path) -> list[st
             "apply plugin: 'com.diffplug.spotless'\n\ndependencyLocking { lockAllConfigurations() }\n",
             1,
         ),
-        ("ext.kotlin_version = '1.9.23'", "ext.kotlin_version = '2.4.21'", 1),
+        ("ext.kotlin_version = '1.9.23'", "ext.kotlin_version = '2.5.0'", 1),
         ("ext.retrofitVersion = '2.10.0'", "ext.retrofitVersion = '3.0.0'", 1),
         ('kotlinx-coroutines-core:1.8.0', 'kotlinx-coroutines-core:1.11.0', 1),
-        ('jackson-module-kotlin:2.17.1', 'jackson-module-kotlin:2.23.0', 1),
-        ('jackson-datatype-jsr310:2.17.1', 'jackson-datatype-jsr310:2.23.0', 1),
+        ('jackson-module-kotlin:2.17.1', 'jackson-module-kotlin:2.23.1', 1),
+        ('jackson-datatype-jsr310:2.17.1', 'jackson-datatype-jsr310:2.23.1', 1),
         ('maven { url "https://repo1.maven.org/maven2" }', 'mavenCentral()', 2),
     )
     for original, replacement, count in replacements:
