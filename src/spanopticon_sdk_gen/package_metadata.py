@@ -79,6 +79,7 @@ def install_kotlin_dependency_metadata(root: Path, lock_source: Path) -> list[st
     path = root / 'build.gradle'
     text = path.read_text(encoding='utf-8')
     replacements = (
+        ("gradleVersion = '8.7'", "gradleVersion = '9.9.3'", 1),
         ("buildscript {\n", "buildscript {\n    configurations.classpath { resolutionStrategy.activateDependencyLocking() }\n", 1),
         (
             "apply plugin: 'com.diffplug.spotless'\n",
@@ -98,6 +99,12 @@ def install_kotlin_dependency_metadata(root: Path, lock_source: Path) -> list[st
         text = text.replace(original, replacement)
     path.write_text(text, encoding='utf-8')
     lockfiles = ["buildscript-gradle.lockfile", "gradle.lockfile"]
+    # Dependabot owns the wrapper alongside the Gradle locks. Preserve it
+    # when OpenAPI Generator stages its bundled older wrapper.
+    wrapper = ["gradlew", "gradlew.bat", "gradle/wrapper/gradle-wrapper.jar",
+               "gradle/wrapper/gradle-wrapper.properties"]
+    for name in wrapper:
+        copyfile(lock_source / name, root / name)
     for name in lockfiles:
         copyfile(lock_source / name, root / name)
-    return [path.name, *lockfiles]
+    return [path.name, *lockfiles, *wrapper]
