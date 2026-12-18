@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Receiver, Sender, encodeRequest, decodeRequest, reconcile } from '../dist/index.js';
+import { identity, request } from '../dist/wire.js';
 import { fixture, scope, refuses } from './support.mjs';
 
 test('two clients preserve the full opaque keyring and authenticate durable completion', async () => {
@@ -197,4 +198,13 @@ test('cancel immediately wipes library-owned plaintext borrowed by stalled stora
   const rejected = assert.rejects(pending, refuses('storage'));
   await started; assert(borrowed.some(byte => byte !== 0)); f.receiver.cancel();
   assert(borrowed.every(byte => byte === 0)); resume(); await rejected; assert.equal(f.commits, 0);
+});
+
+test('identity signing coordinates and transport ECDH coordinates have distinct widths', async () => {
+  const f = await fixture();
+  const current = f.sender.offer.identity;
+  assert.deepEqual(identity(current), current);
+  assert.throws(() => identity({ ...current, principal: current.epub }), { code: 'invalid' });
+  assert.throws(() => identity({ ...current, epub: current.pub }), { code: 'invalid' });
+  assert.throws(() => request({ ...f.receiver.request, receiverKey: current.pub }), { code: 'invalid' });
 });

@@ -53,13 +53,13 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
             ('pytest = ">= 7.2.1"', 'pytest = ">= 9.0.3"'),
             ('pytest-cov = ">= 2.8.1"', 'pytest-cov = ">= 7.1.0"'),
             ('types-python-dateutil = ">= 2.8.19.14"', 'types-python-dateutil = ">= 2.9.0.20261122"'),
-            ('tox = ">= 3.9.0"', 'tox = ">= 3.9.0"\nfilelock = ">= 4.2.1"\nvirtualenv = ">= 21.14.9"'),
+            ('tox = ">= 3.9.0"', 'tox = ">=4.67.21"\nfilelock = ">= 4.2.1"\nvirtualenv = ">= 21.14.9"'),
         ],
         'test-requirements.txt': [
             ('pytest >= 7.2.1', 'pytest >= 9.0.3'),
             ('pytest-cov >= 2.8.1', 'pytest-cov >= 7.1.0'),
             ('types-python-dateutil >= 2.8.19.14', 'types-python-dateutil >= 2.9.0.20261122'),
-            ('tox >= 3.9.0', 'tox >= 3.9.0\nfilelock >= 4.2.1\nvirtualenv >= 21.14.9'),
+            ('tox >= 3.9.0', 'tox >= 4.67.21\nfilelock >= 4.2.1\nvirtualenv >= 21.14.9'),
         ],
     }
     for filename, replacements in changes.items():
