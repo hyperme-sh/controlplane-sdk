@@ -8,7 +8,7 @@ wrapper {
 
 buildscript {
     configurations.classpath { resolutionStrategy.activateDependencyLocking() }
-    ext.kotlin_version = '2.4.21'
+    ext.kotlin_version = '2.5.0'
     ext.retrofitVersion = '3.0.0'
     ext.spotless_version = "6.25.0"
 
