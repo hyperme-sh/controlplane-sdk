@@ -231,3 +231,5 @@ in the package README.
 Container builds and CI select images by version or channel tag. CI checks
 Dockerfiles, Compose files, and workflow image declarations for digest selectors.
 A resolved digest may be recorded as provenance.
+
+Generate the Kotlin client with Spotless 8.12.0 and its matching buildscript lock.
