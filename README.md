@@ -231,3 +231,5 @@ in the package README.
 Container builds and CI select images by version or channel tag. CI checks
 Dockerfiles, Compose files, and workflow image declarations for digest selectors.
 A resolved digest may be recorded as provenance.
+
+The generated Python SDK test environment requires filelock 4.7.0 or later.
