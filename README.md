@@ -231,3 +231,5 @@ in the package README.
 Container builds and CI select images by version or channel tag. CI checks
 Dockerfiles, Compose files, and workflow image declarations for digest selectors.
 A resolved digest may be recorded as provenance.
+
+The generated Python SDK test environment requires types-python-dateutil 2.9.0.20261218 or later.

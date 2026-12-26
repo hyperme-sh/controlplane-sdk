@@ -56,14 +56,14 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
             ('pydantic = ">= 2"', 'pydantic = ">= 2.14.4"'),
             ('pytest = ">= 7.2.1"', 'pytest = ">= 9.0.3"'),
             ('pytest-cov = ">= 2.8.1"', 'pytest-cov = ">= 7.1.0"'),
-            ('types-python-dateutil = ">= 2.8.19.14"', 'types-python-dateutil = ">= 2.9.0.20261122"'),
+            ('types-python-dateutil = ">= 2.8.19.14"', 'types-python-dateutil = ">= 2.9.0.20261218"'),
             ('tox = ">= 3.9.0"', 'tox = ">=4.67.21"\nfilelock = ">= 4.2.1"\nvirtualenv = ">= 21.14.9"'),
         ],
         'test-requirements.txt': [
             ('mypy >= 1.5', 'mypy >= 2.4.1'),
             ('pytest >= 7.2.1', 'pytest >= 9.0.3'),
             ('pytest-cov >= 2.8.1', 'pytest-cov >= 7.1.0'),
-            ('types-python-dateutil >= 2.8.19.14', 'types-python-dateutil >= 2.9.0.20261122'),
+            ('types-python-dateutil >= 2.8.19.14', 'types-python-dateutil >= 2.9.0.20261218'),
             ('tox >= 3.9.0', 'tox >= 4.67.21\nfilelock >= 4.2.1\nvirtualenv >= 21.14.9'),
         ],
     }
