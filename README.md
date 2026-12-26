@@ -231,3 +231,5 @@ in the package README.
 Container builds and CI select images by version or channel tag. CI checks
 Dockerfiles, Compose files, and workflow image declarations for digest selectors.
 A resolved digest may be recorded as provenance.
+
+Update the Gradle wrapper and generator to 9.9.4 while keeping Kotlin 2.4.21 for CodeQL.

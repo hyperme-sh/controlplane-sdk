@@ -84,7 +84,7 @@ def install_kotlin_dependency_metadata(root: Path, lock_source: Path) -> list[st
     path = root / 'build.gradle'
     text = path.read_text(encoding='utf-8')
     replacements = (
-        ("gradleVersion = '8.7'", "gradleVersion = '9.9.3'", 1),
+        ("gradleVersion = '8.7'", "gradleVersion = '9.9.4'", 1),
         ("buildscript {\n", "buildscript {\n    configurations.classpath { resolutionStrategy.activateDependencyLocking() }\n", 1),
         (
             "apply plugin: 'com.diffplug.spotless'\n",
