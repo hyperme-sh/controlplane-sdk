@@ -234,4 +234,6 @@ A resolved digest may be recorded as provenance.
 
 The generated Python SDK test environment requires types-python-dateutil 2.9.0.20261218 or later.
 
+The generated Python SDK test environment requires filelock 4.7.0 or later.
+
 Generate the Kotlin client with Spotless 8.12.0 and its matching buildscript lock.
