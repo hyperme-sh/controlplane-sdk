@@ -170,4 +170,4 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert "pytest-cov >= 7.1.0" in (output / "test-requirements.txt").read_text()
     assert "types-python-dateutil >= 2.9.0.20261122" in (output / "test-requirements.txt").read_text()
     assert "python_requires=PYTHON_REQUIRES" in (output / "setup.py").read_text()
-    assert "filelock >= 4.2.1" in (output / "test-requirements.txt").read_text()
+    assert "filelock >= 4.7.0" in (output / "test-requirements.txt").read_text()
