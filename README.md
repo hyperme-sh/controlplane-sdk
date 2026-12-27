@@ -233,3 +233,5 @@ Dockerfiles, Compose files, and workflow image declarations for digest selectors
 A resolved digest may be recorded as provenance.
 
 Update the Gradle wrapper and generator to 9.9.4 while keeping Kotlin 2.4.21 for CodeQL.
+
+Generate the Kotlin client with Spotless 8.12.0 and its matching buildscript lock.
