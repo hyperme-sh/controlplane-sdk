@@ -236,6 +236,8 @@ The generated Python SDK test environment requires types-python-dateutil 2.9.0.2
 
 The generated Python SDK test environment requires filelock 4.7.0 or later.
 
+The generated Python SDK test environment requires virtualenv 21.19.0 or later.
+
 Generate the Kotlin client with Spotless 8.12.0 and its matching buildscript lock.
 
 The Kotlin client uses Gradle 9.9.4 and retains Kotlin 2.4.21 for CodeQL.
