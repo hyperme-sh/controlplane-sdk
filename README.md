@@ -232,8 +232,10 @@ Container builds and CI select images by version or channel tag. CI checks
 Dockerfiles, Compose files, and workflow image declarations for digest selectors.
 A resolved digest may be recorded as provenance.
 
-Update the Gradle wrapper and generator to 9.9.4 while keeping Kotlin 2.4.21 for CodeQL.
+The generated Python SDK test environment requires types-python-dateutil 2.9.0.20261218 or later.
 
 The generated Python SDK test environment requires filelock 4.7.0 or later.
 
 Generate the Kotlin client with Spotless 8.12.0 and its matching buildscript lock.
+
+The Kotlin client uses Gradle 9.9.4 and retains Kotlin 2.4.21 for CodeQL.
