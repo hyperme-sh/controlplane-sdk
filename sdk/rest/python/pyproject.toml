@@ -23,7 +23,7 @@ pytest-cov = ">= 7.1.0"
 tox = ">=4.67.21"
 filelock = ">= 4.7.0"
 virtualenv = ">= 21.19.0"
-flake8 = ">= 4.0.0"
+flake8 = ">=7.5.0"
 types-python-dateutil = ">= 2.9.0.20261218"
 mypy = ">=2.4.1"
 
