@@ -164,6 +164,8 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert (output / "openapi_client/api_client.py").read_text() == (
         r'JSON_SUBTYPE = r"[\w!#$&.+^_-]+"' + "\n"
     )
+    assert 'mypy = ">=2.5.0"' in (output / "pyproject.toml").read_text()
+    assert "mypy >= 2.5.0" in (output / "test-requirements.txt").read_text()
     assert "Python 3.11+" in (output / "README.md").read_text()
     assert "urllib3 >= 2.8.0" in (output / "requirements.txt").read_text()
     assert "pydantic >= 2.14.4" in (output / "requirements.txt").read_text()
