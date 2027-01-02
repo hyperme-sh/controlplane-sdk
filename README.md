@@ -237,6 +237,8 @@ The generated Python SDK test environment requires mypy 2.5.0 or later.
 
 The generated Python SDK test environment requires types-python-dateutil 2.9.0.20261218 or later.
 
+The generated Python SDK test environment requires flake8 7.5.0 or later.
+
 The generated Python SDK test environment requires filelock 4.7.0 or later.
 
 The generated Python SDK test environment requires tox 4.71.1 or later.
