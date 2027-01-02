@@ -10,4 +10,4 @@ unit/contract tests for field presence, truncation/refusal and memory limits on 
 selected target. No target or bounds have been selected here. Preserve field
 numbers and distinguish omitted optional values from explicit zero/empty values.
 Use the protocol owner's source revision recorded in `sdk/proto/provenance.json`;
-do not invent a parallel message schema. No C package release is implied.
+use its message schema rather than defining a parallel one. No C package release is implied.
