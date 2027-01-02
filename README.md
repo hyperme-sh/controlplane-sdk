@@ -232,6 +232,9 @@ Container builds and CI select images by version or channel tag. CI checks
 Dockerfiles, Compose files, and workflow image declarations for digest selectors.
 A resolved digest may be recorded as provenance.
 
+The generated Python SDK test environment requires mypy 2.5.0 or later.
+`RESTResponse.read()` returns the cached body on repeated calls. Once a sized read starts, subsequent reads consume the remaining bytes. The full body stays available in `response.data`.
+
 The generated Python SDK test environment requires types-python-dateutil 2.9.0.20261218 or later.
 
 The generated Python SDK test environment requires flake8 7.5.0 or later.

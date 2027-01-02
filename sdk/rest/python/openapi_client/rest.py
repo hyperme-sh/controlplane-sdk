@@ -41,12 +41,18 @@ class RESTResponse(io.IOBase):
         self.response = resp
         self.status = resp.status
         self.reason = resp.reason
-        self.data = None
+        self.data: bytes | None = None
+        self._stream: io.BytesIO | None = None
 
-    def read(self):
+    def read(self, size=-1):
         if self.data is None:
             self.data = self.response.data
-        return self.data
+        if self._stream is None:
+            # Preserve repeated full reads until a caller starts reading chunks.
+            if size is None or size < 0:
+                return self.data
+            self._stream = io.BytesIO(self.data or b"")
+        return self._stream.read(size)
 
     def getheaders(self):
         """Returns a dictionary of the response headers."""

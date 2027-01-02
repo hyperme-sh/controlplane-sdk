@@ -50,7 +50,7 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
         ],
         'pyproject.toml': [
             ('python-dateutil = ">= 2.8.2"', 'python-dateutil = ">=4.0.0"'),
-            ('mypy = ">= 1.5"', 'mypy = ">=2.4.1"'),
+            ('mypy = ">= 1.5"', 'mypy = ">=2.5.0"'),
             ('python = "^3.8"', 'python = "^3.11"'),
             ('urllib3 = ">= 1.25.3 < 3.0.0"', 'urllib3 = ">= 2.8.0 < 3.0.0"'),
             ('pydantic = ">= 2"', 'pydantic = ">= 2.14.4"'),
@@ -61,7 +61,7 @@ def install_python_dependency_metadata(root: Path) -> list[str]:
             ('tox = ">= 3.9.0"', 'tox = ">=4.71.1"\nfilelock = ">= 4.7.0"\nvirtualenv = ">= 21.19.0"'),
         ],
         'test-requirements.txt': [
-            ('mypy >= 1.5', 'mypy >= 2.4.1'),
+            ('mypy >= 1.5', 'mypy >= 2.5.0'),
             ('flake8 >= 4.0.0', 'flake8 >= 7.5.0'),
             ('pytest >= 7.2.1', 'pytest >= 9.0.3'),
             ('pytest-cov >= 2.8.1', 'pytest-cov >= 7.1.0'),

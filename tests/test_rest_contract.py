@@ -118,7 +118,20 @@ def test_successful_generation_removes_only_obsolete_managed_files(
         (stage / ".openapi-generator/VERSION").write_text("7.10.0")
         (stage / "new.py").write_text("new")
         (stage / "openapi_client/api_client.py").write_text(
+            'from typing import Tuple, Optional, List, Dict, Union\n'
+            'from openapi_client.api_response import ApiResponse, T as ApiResponseT\n'
+            'response_types_map: Optional[Dict[str, ApiResponseT]]=None\n'
+            ') -> ApiResponse[ApiResponseT]:\n'
+            '        response_type = response_types_map.get(str(response_data.status), None)\n'
             r'JSON_SUBTYPE = r"[\w!#$&.+-^_]+"' + "\n"
+        )
+        (stage / "openapi_client/rest.py").write_text(
+            """        self.data = None
+
+    def read(self):
+        if self.data is None:
+            self.data = self.response.data
+        return self.data"""
         )
         packaging = {
             "README.md": "Python 3.8+\n",
@@ -163,9 +176,12 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert not (output / "obsolete.py").exists()
     assert (output / "custom.py").read_text() == "custom"
     assert (output / "new.py").read_text() == "new"
-    assert (output / "openapi_client/api_client.py").read_text() == (
+    assert (output / "openapi_client/api_client.py").read_text().endswith(
         r'JSON_SUBTYPE = r"[\w!#$&.+^_-]+"' + "\n"
     )
+    assert 'mypy = ">=2.5.0"' in (output / "pyproject.toml").read_text()
+    assert "mypy >= 2.5.0" in (output / "test-requirements.txt").read_text()
+    assert "def read(self, size=-1)" in (output / "openapi_client/rest.py").read_text()
     assert "Python 3.11+" in (output / "README.md").read_text()
     assert "urllib3 >= 2.8.0" in (output / "requirements.txt").read_text()
     assert "pydantic >= 2.14.4" in (output / "requirements.txt").read_text()
@@ -177,3 +193,30 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert 'tox = ">=4.71.1"' in (output / "pyproject.toml").read_text()
     assert "tox >= 4.71.1" in (output / "test-requirements.txt").read_text()
     assert "filelock >= 4.7.0" in (output / "test-requirements.txt").read_text()
+
+
+def test_response_read_preserves_cached_body_and_supports_chunks():
+    from types import SimpleNamespace
+
+    from openapi_client.rest import RESTResponse
+
+    response = RESTResponse(SimpleNamespace(status=200, reason="OK", data=b"abcdef"))
+    assert response.read() == response.read() == b"abcdef"
+    assert response.read(0) == b""
+    assert response.read(2) == b"ab"
+    assert response.read(1) == b"c"
+    assert response.read() == b"def"
+    assert response.read(1) == b""
+    assert response.data == b"abcdef"
+
+def test_response_deserialize_without_type_map_keeps_raw_body():
+    from types import SimpleNamespace
+
+    from openapi_client.api_client import ApiClient
+    from openapi_client.rest import RESTResponse
+
+    response = RESTResponse(SimpleNamespace(status=204, reason="No Content", data=b"", headers={}))
+    response.read()
+    result = ApiClient().response_deserialize(response)
+    assert result.raw_data == b""
+    assert result.data is None
