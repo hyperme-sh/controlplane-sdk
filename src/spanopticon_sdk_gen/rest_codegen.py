@@ -282,6 +282,21 @@ def _fix_python_response_read(root: Path) -> list[str]:
     if text.count(original) != 1:
         raise ValueError("Unexpected generated Python RESTResponse.read implementation")
     path.write_text(text.replace(original, replacement), encoding="utf-8")
+
+    # Response maps contain model names, not instances of the decoded model.
+    client = root / "openapi_client/api_client.py"
+    text = client.read_text(encoding="utf-8")
+    for before, after in (
+        ('from typing import Tuple, Optional, List, Dict, Union', 'from typing import Any, Tuple, Optional, List, Dict, Union'),
+        ('from openapi_client.api_response import ApiResponse, T as ApiResponseT', 'from openapi_client.api_response import ApiResponse'),
+        ('response_types_map: Optional[Dict[str, ApiResponseT]]=None', 'response_types_map: Optional[Dict[str, Optional[str]]] = None'),
+        (') -> ApiResponse[ApiResponseT]:', ') -> ApiResponse[Any]:'),
+        ('        response_type = response_types_map.get(str(response_data.status), None)', '        if response_types_map is None:\n            response_types_map = {}\n        response_type = response_types_map.get(str(response_data.status), None)'),
+    ):
+        if text.count(before) != 1:
+            raise ValueError(f"Unexpected Python response metadata: {before}")
+        text = text.replace(before, after)
+    client.write_text(text, encoding="utf-8")
     return [path.relative_to(root).as_posix()]
 
 
