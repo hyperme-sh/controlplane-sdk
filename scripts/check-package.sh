@@ -6,7 +6,7 @@ source scripts/test-scope.sh
 python3 scripts/check_open_boundary.py src sdk pyproject.toml
 uv lock --check
 uv sync --frozen  # NOSONAR: locked dependencies; the project itself builds once here
-uv run --frozen --with mypy==2.5.0 --with types-python-dateutil \
+uv run --no-sync --no-build --with mypy==2.5.0 --with types-python-dateutil==2.9.0.20261218 \
   mypy --config-file sdk/rest/python/pyproject.toml sdk/rest/python/openapi_client
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
