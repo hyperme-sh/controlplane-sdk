@@ -267,7 +267,7 @@ def _fix_python_response_read(root: Path) -> list[str]:
         if self.data is None:
             self.data = self.response.data
         return self.data"""
-    replacement = """        self.data = None
+    replacement = """        self.data: bytes | None = None
         self._stream: io.BytesIO | None = None
 
     def read(self, size=-1):
@@ -277,7 +277,7 @@ def _fix_python_response_read(root: Path) -> list[str]:
             # Preserve repeated full reads until a caller starts reading chunks.
             if size is None or size < 0:
                 return self.data
-            self._stream = io.BytesIO(self.data)
+            self._stream = io.BytesIO(self.data or b"")
         return self._stream.read(size)"""
     if text.count(original) != 1:
         raise ValueError("Unexpected generated Python RESTResponse.read implementation")
