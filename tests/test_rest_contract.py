@@ -120,6 +120,14 @@ def test_successful_generation_removes_only_obsolete_managed_files(
         (stage / "openapi_client/api_client.py").write_text(
             r'JSON_SUBTYPE = r"[\w!#$&.+-^_]+"' + "\n"
         )
+        (stage / "openapi_client/rest.py").write_text(
+            """        self.data = None
+
+    def read(self):
+        if self.data is None:
+            self.data = self.response.data
+        return self.data"""
+        )
         packaging = {
             "README.md": "Python 3.8+\n",
             "requirements.txt": "python_dateutil >= 2.8.2\nurllib3 >= 1.25.3, < 3.0.0\npydantic >= 2\n",
@@ -166,6 +174,7 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     )
     assert 'mypy = ">=2.5.0"' in (output / "pyproject.toml").read_text()
     assert "mypy >= 2.5.0" in (output / "test-requirements.txt").read_text()
+    assert "def read(self, size=-1)" in (output / "openapi_client/rest.py").read_text()
     assert "Python 3.11+" in (output / "README.md").read_text()
     assert "urllib3 >= 2.8.0" in (output / "requirements.txt").read_text()
     assert "pydantic >= 2.14.4" in (output / "requirements.txt").read_text()
@@ -175,3 +184,18 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert 'tox = ">=4.71.1"' in (output / "pyproject.toml").read_text()
     assert "tox >= 4.71.1" in (output / "test-requirements.txt").read_text()
     assert "filelock >= 4.7.0" in (output / "test-requirements.txt").read_text()
+
+
+def test_response_read_preserves_cached_body_and_supports_chunks():
+    from types import SimpleNamespace
+
+    from openapi_client.rest import RESTResponse
+
+    response = RESTResponse(SimpleNamespace(status=200, reason="OK", data=b"abcdef"))
+    assert response.read() == response.read() == b"abcdef"
+    assert response.read(0) == b""
+    assert response.read(2) == b"ab"
+    assert response.read(1) == b"c"
+    assert response.read() == b"def"
+    assert response.read(1) == b""
+    assert response.data == b"abcdef"

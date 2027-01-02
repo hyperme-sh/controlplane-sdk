@@ -257,6 +257,34 @@ def _fix_python_json_subtype(root: Path) -> list[str]:
     return [path.relative_to(root).as_posix()]
 
 
+def _fix_python_response_read(root: Path) -> list[str]:
+    """Match IOBase.read while retaining the generated client's full body cache."""
+    path = root / "openapi_client/rest.py"
+    text = path.read_text(encoding="utf-8")
+    original = """        self.data = None
+
+    def read(self):
+        if self.data is None:
+            self.data = self.response.data
+        return self.data"""
+    replacement = """        self.data = None
+        self._stream: io.BytesIO | None = None
+
+    def read(self, size=-1):
+        if self.data is None:
+            self.data = self.response.data
+        if self._stream is None:
+            # Preserve repeated full reads until a caller starts reading chunks.
+            if size is None or size < 0:
+                return self.data
+            self._stream = io.BytesIO(self.data)
+        return self._stream.read(size)"""
+    if text.count(original) != 1:
+        raise ValueError("Unexpected generated Python RESTResponse.read implementation")
+    path.write_text(text.replace(original, replacement), encoding="utf-8")
+    return [path.relative_to(root).as_posix()]
+
+
 def generate_rest_language(
     *,
     repo_root: Path,
@@ -301,6 +329,7 @@ def generate_rest_language(
             aliases += _normalize_python_model_metadata(stage)
             aliases += _normalize_python_decimal_pattern(stage)
             aliases += _fix_python_json_subtype(stage)
+            aliases += _fix_python_response_read(stage)
             aliases += install_json_dates(stage)
             aliases += install_nullable_updates(stage, document)
         aliases += install_package_metadata(stage, repo_root / "LICENSE")
