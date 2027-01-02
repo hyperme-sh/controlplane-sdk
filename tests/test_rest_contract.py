@@ -138,12 +138,14 @@ def test_successful_generation_removes_only_obsolete_managed_files(
                 'pydantic = ">= 2"\n'
                 '[tool.poetry.dev-dependencies]\n'
                 'mypy = ">= 1.5"\n'
+                'flake8 = ">= 4.0.0"\n'
                 'pytest = ">= 7.2.1"\n'
                 'pytest-cov = ">= 2.8.1"\n'
                 'types-python-dateutil = ">= 2.8.19.14"\n'
                 'tox = ">= 3.9.0"\n'
             ),
             "test-requirements.txt": (
+                "flake8 >= 4.0.0\n"
                 "mypy >= 1.5\npytest >= 7.2.1\npytest-cov >= 2.8.1\n"
                 "types-python-dateutil >= 2.8.19.14\ntox >= 3.9.0\n"
             ),
@@ -167,6 +169,8 @@ def test_successful_generation_removes_only_obsolete_managed_files(
     assert "Python 3.11+" in (output / "README.md").read_text()
     assert "urllib3 >= 2.8.0" in (output / "requirements.txt").read_text()
     assert "pydantic >= 2.14.4" in (output / "requirements.txt").read_text()
+    assert 'flake8 = ">=7.5.0"' in (output / "pyproject.toml").read_text()
+    assert "flake8 >= 7.5.0" in (output / "test-requirements.txt").read_text()
     assert "pytest-cov >= 7.1.0" in (output / "test-requirements.txt").read_text()
     assert "types-python-dateutil >= 2.9.0.20261218" in (output / "test-requirements.txt").read_text()
     assert "python_requires=PYTHON_REQUIRES" in (output / "setup.py").read_text()
